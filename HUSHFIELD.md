@@ -162,6 +162,26 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 
 ## Changelog
 
+### December 14, 2026 (lighting revamp, Roblox-native Main Street) — place v43
+- **Lighting was suffocating.** That came from the fog and the colour grade, not from Lighting.Technology:
+  - Atmosphere is thinner (Density 0.3, Haze 2.2) with a warmer sky. Exposure is 0.3 and Saturation 0.2.
+  - `AreaMood` presets and `SunGlare` are matched to the new values. The old values are kept in `Lighting.BeforeLightRevamp`.
+  - Lighting.Technology = **Future** still has to be set by hand; scripts cannot set it. It makes the point lights and the halos look better.
+- **Sun shafts:** `SunShafts` (client) adds 34 beams that fan out from the sun. Some are strong and some weak, they breathe slowly, and they fade when you look away from the sun.
+- **Character glow:** `CharacterGlow` puts a soft warm `Highlight` halo on the nearest NPCs and players. The coloured rim lights are off (`RIM_LIGHTS = false`); the green and violet were only a reference.
+- **Town lights:** 124 lights tagged `HushWindowLight`, cast from the house windows, porches and signs.
+- **Look direction: Roblox-native realism.** The Blender town reads as "a Unity game imported into Roblox", and AI re-texturing looked bad, so it was reverted. Buildings are now made from Parts with Roblox materials (Brick, WoodPlanks, Concrete, Glass, Fabric, DiamondPlate), the way the reference games do it:
+  - real window openings with frames, sills, lintels and glass, with lit rooms behind them;
+  - cornices with dentils, belt courses, pilasters, sign bands with SurfaceGui lettering, and striped awnings;
+  - grime at the base, rain streaks under the sills, drainpipes and rooftop HVAC;
+  - sidewalk slabs with joints and a curb.
+- `ServerStorage.HushfieldMap.HushBuilder` is the kit (`storefront`, `diner`, `sidewalk`, `window`, `room`, `awning`, `sign`). `BuildMainStreet` rebuilds the first block: `require(game.ServerStorage.HushfieldMap.BuildMainStreet:Clone())()`.
+- **Main Street south block rebuilt** (`Town.MainStreetSouth`):
+  - Kessler's General Store, Hushfield Hardware & Feed, the Lamplight Diner, the Post Office and Pruitt's Barber.
+  - The diner has a checker floor, counter, stools, booths and pendant lights, all visible from the street.
+  - The 5 old mesh shells are parked in `ServerStorage.OldMeshTown`.
+- **Next:** roll the kit out to the north side of Main Street, then the houses (clapboard WoodPlanks, porches, shingle roofs), then the landmarks.
+
 ### December 14, 2026 (character idles, swing)
 - **Four more animations** from the pipeline:
   - `HushWring` (Mabel): hands knotted at the apron, a snap glance up the road.
