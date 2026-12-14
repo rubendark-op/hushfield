@@ -43,4 +43,18 @@ This was checked numerically. With the right hip at +30°, the right leg's cente
 
 ## Going live
 
-Temporary ids only work in Studio. Publish each KeyframeSequence in `ReplicatedStorage.Hushfield.Animations` (right-click > Save to Roblox, or the Animation Editor's Publish), then paste the ids into `ReplicatedStorage.Hushfield.AnimIds`.
+Published 2026-12-14 as Animation assets (Open Cloud upload of the files from `publish_rbxmx.py`) and written into `ReplicatedStorage.Hushfield.AnimIds`:
+
+| Name | Asset id |
+|---|---|
+| HushWalk | 126476424538772 |
+| HushIdle | 76318763734795 |
+| HushTalk | 129348075120828 |
+| HushShadeEyes | 133818541329167 |
+| HushWait | 117937777219990 |
+| HushWring | 97033479103618 |
+| HushArmsCrossed | 84111635377165 |
+| HushFidget | 94063547764787 |
+| HushSwingSit | 98847450903867 |
+
+All nine were checked in an R6 playtest (length, loop and priority match). To republish after editing: `python publish_rbxmx.py`, upload each file in `out/` as an Animation, and update `AnimIds`. `out/` is not committed.

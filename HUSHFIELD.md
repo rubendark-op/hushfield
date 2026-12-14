@@ -228,7 +228,7 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 - **Five animations** in the reference reels' style (pose-to-pose, holds, head-led acting, relaxed walk): `HushWalk`, `HushIdle`, `HushWait` (watch check, "any minute now"), `HushShadeEyes` and `HushTalk`.
 - **In the place:**
   - `ReplicatedStorage.Hushfield.Animations` holds the KeyframeSequences.
-  - `AnimIds` is where published ids go (empty for now).
+  - `AnimIds` holds the published ids.
   - `HushAnims` resolves an animation to its published id, or to a Studio-only temporary id.
   - `ServerStorage.Hushfield.AnimBuilder` rebuilds the KeyframeSequences from the pipeline.
 - **`NpcIdle` rewritten:** each NPC gets a fitting idle.
@@ -236,7 +236,7 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
   - NPCs switch to `HushTalk` while a player talks to them.
 - **`DialogueServer`** now sets a `Talking` count on the NPC model, cleared on close, ending, respawn and leave.
 - **New `StarterCharacterScripts.HushPlayerAnims`:** gives R6 players the walk and idle. The avatar type is currently **R15**, so this stays dormant until Avatar Settings is switched to R6.
-- **To go live:** publish the five KeyframeSequences and fill in `AnimIds`. Until then, live servers use Roblox's default animations.
+- **Live:** all nine animations are published and `AnimIds` is filled in (ids in `animation/README.md`).
 
 ### December 14, 2026 (thick orange air, dust, sun glare)
 - **Deep orange, thick air:** Atmosphere Density 0.5, Haze 3, Glare 4, Color (255,128,58), Decay (150,62,58). Sun color (255,118,46) and warm orange ambient. The town feels stuffed with sunset.
@@ -326,3 +326,10 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 - **Client scripts:** `StarterPlayer.StarterPlayerScripts` (DialogueClient, TitleIntro, AmbientClient, LivingWorld, AreaMood, Footsteps).
 - **Map generator:** `ServerStorage.HushfieldMap`.
 - **Story:** [STORY_BIBLE.md](STORY_BIBLE.md) (to be added).
+
+## Update 2026-12-14 (place v60)
+
+- **Abernathy interior (house B_House_Abernathy):** de-cluttered and re-scaled for the 5-stud R6 rig. Front door no longer blocks the hall, kitchen reachable, TV unit scaled to 0.55 and aligned with the coffee table and sofa (Panasonic logo shown), dining set replaced by counter stools, stair handrail rebuilt, Mikey's door moved to the stairwell wall, upper front window shifted off the door.
+- **Part budget:** 1,497 -> 899 parts in the house. Invisible beads removed, the 449-part ceiling fan and its light kit replaced by a 25-part fan, the 134-part kitchen bowl light replaced by a 5-part one, and the floating wall switch deleted.
+- **Animations:** published and wired up (see `animation/README.md`).
+- The place file itself is not in this repo; removed parts are kept in ServerStorage (`Removed_INT001`, `Rollback_INT001`) inside the place.
