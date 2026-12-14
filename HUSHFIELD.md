@@ -162,6 +162,19 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 
 ## Changelog
 
+### December 14, 2026 (sunset lighting pass)
+- **Sun:** `ClockTime` 17.86, about 2° above the western horizon. It throws long golden shadows straight down Main Street. Brightness 2.4.
+- **Sky:** added a `SunsetSky` (no moon, no stars, sun size 16), so the full moon is gone.
+- **Atmosphere:** peach glow toward the sun (252,166,124) and dusk violet away from it (Decay 92,66,140), with Glare 3. The east side used to turn olive-green; it's fixed.
+- **Post effects:** Bloom 0.9 / 36 / 1.05, SunRays 0.14, ColorCorrection with +0.14 contrast and saturation and a light rose tint, and a soft far blur (DepthOfField).
+- **Reflections:**
+  - `EnvironmentSpecularScale` and `EnvironmentDiffuseScale` set to 1.
+  - Reflectance on the road (0.12), sidewalks, road lines and car paint (0.22).
+  - The reservoir water is a mirror: Reflectance 1, small waves.
+- **Lamps:** street lamps are warm amber (255,178,96) and their PointLights are warm.
+- **`AreaMood` presets** are rewritten as sunset variations: Town clear gold, Elm Row and the park dreamier, Reservoir pinker with more glare, Outskirts dusty gold haze. The old cold blue night presets are gone.
+- The previous values are saved as attributes on `Lighting.BeforeSunsetPass`.
+
 ### December 14, 2026 (R6 cast in Studio)
 - Replaced the 5 posed R15 NPCs with **17 plain R6 rigs** (no clothing yet), placed where the story bible puts them:
   - Mabel and Kit at the diner, Deacon at WHSH, Brandt at the sheriff's office.
