@@ -162,6 +162,21 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 
 ## Changelog
 
+### December 14, 2026 (custom R6 animations from Blender)
+- **New pipeline in `animation/`** (see `animation/README.md`). Animations are defined in Python, keyed onto the "Blender R6" rig, rendered to `animation/previews/`, and rebuilt in Studio as KeyframeSequences.
+- **Five animations** in the reference reels' style (pose-to-pose, holds, head-led acting, relaxed walk): `HushWalk`, `HushIdle`, `HushWait` (watch check, "any minute now"), `HushShadeEyes` and `HushTalk`.
+- **In the place:**
+  - `ReplicatedStorage.Hushfield.Animations` holds the KeyframeSequences.
+  - `AnimIds` is where published ids go (empty for now).
+  - `HushAnims` resolves an animation to its published id, or to a Studio-only temporary id.
+  - `ServerStorage.Hushfield.AnimBuilder` rebuilds the KeyframeSequences from the pipeline.
+- **`NpcIdle` rewritten:** each NPC gets a fitting idle.
+  - Silas, Pearl, Wen, Hollis and Dot wait and check the watch. Ezra, Hank and Agnes shade their eyes. Everyone else breathes and glances.
+  - NPCs switch to `HushTalk` while a player talks to them.
+- **`DialogueServer`** now sets a `Talking` count on the NPC model, cleared on close, ending, respawn and leave.
+- **New `StarterCharacterScripts.HushPlayerAnims`:** gives R6 players the walk and idle. The avatar type is currently **R15**, so this stays dormant until Avatar Settings is switched to R6.
+- **To go live:** publish the five KeyframeSequences and fill in `AnimIds`. Until then, live servers use Roblox's default animations.
+
 ### December 14, 2026 (thick orange air, dust, sun glare)
 - **Deep orange, thick air:** Atmosphere Density 0.5, Haze 3, Glare 4, Color (255,128,58), Decay (150,62,58). Sun color (255,118,46) and warm orange ambient. The town feels stuffed with sunset.
 - **`AreaMood` is enabled again.** It had been disabled, so the earlier per-area presets never ran. Its presets are now orange variations: Town; Haze (Elm Row and the park, thicker); Reservoir (redder, biggest glare); Outskirts (a wall of orange dust).
