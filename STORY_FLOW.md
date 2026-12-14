@@ -64,12 +64,12 @@ There are three threads, done in any order. Each one has a few clues from differ
 | Clue | From | How you get it | Sets |
 |---|---|---|---|
 | Nine desks, eight names, one blank line | Agnes | Ask about the decorations | `agnesNames` |
-| A fair ribbon: "1st Prize · Poetry · N. Vale" | Ezra | He gives it to you from his bucket | `hasRibbon` |
+| A fair ribbon: "1st Prize · Poetry · N. Nasralla" | Ezra | He gives it to you from his bucket | `hasRibbon` |
 | Toby's speech cards: "...and welcome to the new girl, Nora" | Hollis | Find the index cards he keeps losing (under the gazebo stage) | `hasTobyCards` *(new)* |
 | A moving box marked **NORA'S ROOM** | Elm Row | The last house, through the window | `sawValeBox` *(new)* |
 | June's notebook, first page: the name is scribbled out | June | Only if you snooped | `readJunesNotebook` |
 
-**What it adds up to:** her name is **Nora Vale**. Two clues are enough to *suspect* it. All three non-June clues let you say it to her, and that's a Nightfall requirement (`knowsJuneName`).
+**What it adds up to:** her name is **Nora Nasralla**. Two clues are enough to *suspect* it. All three non-June clues let you say it to her, and that's a Nightfall requirement (`knowsJuneName`).
 
 > **The rule:** never tell June her name until Act 3. If you try earlier, she says: "Don't. Not yet. If you're wrong, I don't think I get another one."
 
@@ -138,7 +138,7 @@ These are written as short cutscene beats, one screen each, in the same 18-word 
 6. **Agnes:** "Sam Hart. Ellie Pruitt. Rosie Orrin. Lucy Dobbs."
 7. *At the phone booth, Pearl finally hangs up the receiver she's been holding.*
 8. **Agnes:** "...And the new girl." *She looks at you.*
-9. *You say it. June, on the swings, mouths it with you.* **"Nora Vale."**
+9. *You say it. June, on the swings, mouths it with you.* **"Nora Nasralla."**
 10. **Nora:** "...Here." *She laughs. It sounds surprised.*
 11. *At the diner, Mabel lifts the glass dome off the pie. It's cold.*
 12. *One by one, the lamps go out. The sun touches the corn, and goes down.*

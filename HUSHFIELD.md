@@ -161,7 +161,7 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 
 ### December 13, 2026 (story flow)
 - New **STORY_FLOW.md**: three acts (The Evening, Any Minute Now, Not Yet), three clue threads that give every one of the 17 characters a job in the plot, updated ending requirements, the five ending scenes written out, 6 collectible sets and what changes on later loops.
-- June's real name is **Nora Vale**. You piece it together from Toby's speech cards, Ezra's poetry ribbon and a moving box on Elm Row, and say it during Agnes's roll call.
+- June's real name is **Nora Nasralla** (renamed from Nora Vale the same day). You piece it together from Toby's speech cards, Ezra's poetry ribbon and a moving box on Elm Row, and say it during Agnes's roll call.
 
 ### December 13, 2026 (story pass, Draft 3)
 - Reworked the story so Mabel is the only one who knows. The rest of the town lives one minute before the future, and parents leave conversations because "my kid's home any minute."

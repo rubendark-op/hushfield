@@ -33,7 +33,7 @@ So Hushfield lives in the last ordinary minute. Every parent is one minute from 
 | 1958 | The county dams the river. Stillmere is bought out and flooded, church bell and all, to make **Stillmere Reservoir**. Some families stay on their porches until the water reaches the steps. |
 | 1958–1983 | Fishermen swear you can hear the drowned church bell on still evenings. People joke that something down there is **listening**. |
 | 1971 | Hushfield's centennial. Hollis Reed, then on the town council, gives a famous speech: "Our Town, Our Future." |
-| Oct 10, 1983 | The **Vale family** moves into the last house on Elm Row. Their daughter starts school on Wednesday. Nobody has learned her name yet. |
+| Oct 10, 1983 | The **Nasralla family** moves into the last house on Elm Row. Their daughter starts school on Wednesday. Nobody has learned her name yet. |
 | Oct 14, 1983, 1:30 PM | Walt Embry drives Agnes Whitlow's class (nine kids) to the county fair. Agnes rides home early with Hank to set up the classroom for the party. |
 | 7:20 PM | Deputy Lyle Brandt runs a Founders' Night checkpoint on Route 9. He waves the school bus onto the old **Stillmere Road** along the water. |
 | **7:42 PM** | The bus leaves the road at the bend by Ezra's dock and goes into the reservoir. Walt gets out. The nine kids don't. |
@@ -79,7 +79,7 @@ These are never told to the player in a lore dump. You figure them out by playin
 | **Town Hall / Gazebo** | Gazebo, Flagpole | The stage for the Founders' Night speech. | Toby's speech is on the podium, in a kid's handwriting. |
 | **Pinecrest Park** | SwingFrame | June's swing, and an empty swing that moves by itself. | The empty swing is the one June sees *you* on, in earlier loops. |
 | **Phone Booth** | PhoneBooth | A booth on the corner that sometimes rings. | Pearl is waiting for Mikey's call. The booth only rings for outsiders. |
-| **Elm Row** *(needs adding to the map)* | Houses with porches | The prettiest street, lined with tall lamps. | The last house is the Vales': moving boxes still taped shut, and no name on the mailbox. |
+| **Elm Row** *(needs adding to the map)* | Houses with porches | The prettiest street, lined with tall lamps. | The last house is the Nasrallas': moving boxes still taped shut, and no name on the mailbox. |
 | **The Lamp House** | LampHouse | A narrow house with the brightest porch light in town. | Walt lives here. Theo's inside, drawing on the walls. |
 | **Boat Dock** | Dock, Rowboat | Ezra's dock and his green lantern. | The bend in the old road. On a clear evening you can see tire tracks going into the water. |
 | **Stillmere Memorial** | Memorial | A small stone by the water with nine candles. | It shouldn't exist yet. Nobody in town notices it. Mabel put it there. |
@@ -101,7 +101,7 @@ Each family is waiting for one of them. That's what makes the town a real place.
 | 6 | **Ellie Pruitt** | 8 | Uncle Deacon Pruitt | She always calls in a song request when she gets home. |
 | 7 | **Rosie Orrin** | 8 | Mabel Orrin | Her pie is under the glass dome. She always has pie first. |
 | 8 | **Lucy Dobbs** | 7 | Grandpa Hank Dobbs | She's driving the tractor at sunup. |
-| 9 | **Nora Vale ("June")** | 12 | *The Vales, Elm Row (gone)* | Nobody's waiting for her, because nobody learned her name. |
+| 9 | **Nora Nasralla ("June")** | 12 | *The Nasrallas, Elm Row (gone)* | Nobody's waiting for her, because nobody learned her name. |
 
 ---
 
@@ -334,7 +334,7 @@ These are never named in the game. They're in the shapes of things, so attentive
 |---|---|---|
 | What is the Listener? | Drowned Stillmere: a whole village that wanted company after the flood. Mabel asked it for "not yet", and it's been happy to keep everyone. | A post-launch chapter (the reservoir). |
 | Does anyone else know? | Only Mabel. Ezra *saw* it, but forgot on the walk up the hill. His fishing is his memory trying to surface. | Ezra's late-game scene. |
-| Who is June? | **Nora Vale**, the Vales' daughter, new that week. Hers is the ninth line Agnes never filled in. Clues: Toby's speech cards, Ezra's poetry ribbon, the NORA'S ROOM box on Elm Row. | Nightfall, when you say it during the roll call. |
+| Who is June? | **Nora Nasralla**, the Nasrallas' daughter, new that week. Hers is the ninth line Agnes never filled in. Clues: Toby's speech cards, Ezra's poetry ribbon, the NORA'S ROOM box on Elm Row. | Nightfall, when you say it during the roll call. |
 | Who painted SOON on the tank? | Mabel, in year 1. It's a promise she made to Rosie. | A clue item (a paint can at the diner). |
 | What happens to the town after Nightfall? | Outside, Hushfield emptied in 1984 and was bypassed by Route 9. The evening was the only place the town still existed. | The Nightfall ending card. |
 | How many times has the player been here? | At least 3. The tally marks match. | Second loop on. |
