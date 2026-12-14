@@ -162,6 +162,15 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 
 ## Changelog
 
+### December 14, 2026 (thick orange air, dust, sun glare)
+- **Deep orange, thick air:** Atmosphere Density 0.5, Haze 3, Glare 4, Color (255,128,58), Decay (150,62,58). Sun color (255,118,46) and warm orange ambient. The town feels stuffed with sunset.
+- **`AreaMood` is enabled again.** It had been disabled, so the earlier per-area presets never ran. Its presets are now orange variations: Town; Haze (Elm Row and the park, thicker); Reservoir (redder, biggest glare); Outskirts (a wall of orange dust).
+- **New `SunDust` LocalScript:** a box of glowing dust motes (fine specks plus bigger soft motes) follows the camera, so sunlit dust hangs in the air everywhere.
+  - The buildings are solid shells with no interiors, so the motes float in the streets and in front of the glowing windows.
+- **New `SunGlare` LocalScript:** looking toward the sun raises bloom, sun rays and a warm exposure wash (its own `SunGlareGrade`).
+  - A raycast cancels the glare when a building blocks the sun. Poles, wires, weeds, corn, lamps and the horizon don't block it.
+- Bloom base is 0.9 with threshold 1.0. The reservoir water is darker red-brown.
+
 ### December 14, 2026 (sunset lighting pass)
 - **Sun:** `ClockTime` 17.86, about 2° above the western horizon. It throws long golden shadows straight down Main Street. Brightness 2.4.
 - **Sky:** added a `SunsetSky` (no moon, no stars, sun size 16), so the full moon is gone.
