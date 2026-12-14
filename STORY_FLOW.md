@@ -66,7 +66,7 @@ There are three threads, done in any order. Each one has a few clues from differ
 | Nine desks, eight names, one blank line | Agnes | Ask about the decorations | `agnesNames` |
 | A fair ribbon: "1st Prize · Poetry · N. Nasralla" | Ezra | He gives it to you from his bucket | `hasRibbon` |
 | Toby's speech cards: "...and welcome to the new girl, Nora" | Hollis | Find the index cards he keeps losing (under the gazebo stage) | `hasTobyCards` *(new)* |
-| A moving box marked **NORA'S ROOM** | Elm Row | The last house, through the window | `sawValeBox` *(new)* |
+| A moving box marked **NORA'S ROOM** | Elm Row | The last house, through the window | `sawNoraBox` *(new)* |
 | June's notebook, first page: the name is scribbled out | June | Only if you snooped | `readJunesNotebook` |
 
 **What it adds up to:** her name is **Nora Nasralla**. Two clues are enough to *suspect* it. All three non-June clues let you say it to her, and that's a Nightfall requirement (`knowsJuneName`).
@@ -119,9 +119,12 @@ There are three threads, done in any order. Each one has a few clues from differ
 | **The Long Shift** | `followedLamplighter`, `hasRouteReport` | `broadcastTruth` |
 | **Stay Awhile** | `drankDecaf` | — (always open once you've drunk it) |
 | **Quiet Hours** | `burnedReport`, `readScript` | — |
+| **Eight Names** *(variant)* | Everything Nightfall needs, but choosing "...I forgot" at the roll call (`knowsJuneName` was stolen) | — |
 | **Static** *(secret)* | `readJunesNotebook`, `juneAware ≥ 1`, `loopsSeen ≥ 2` | — |
 
-**New flags** that need adding to the game: `knowsJuneName` (set when you say "Nora" to June in Act 3), `hasTobyCards`, `sawValeBox`, `foundDrawings`, `foundPaint`, plus a `leaks` counter.
+**Memory loss changes all of this.** A Dimmer catch or the decaf can black out a clue the endings depend on. At `memoriesLost` 3, June disappears and Nightfall closes. At 4, "find theo" is erased. See [JOURNAL.md](JOURNAL.md).
+
+**New flags** that need adding to the game: `knowsJuneName` (set when you say "Nora" to June in Act 3), `hasTobyCards`, `sawNoraBox`, `foundDrawings`, `foundPaint`, plus a `leaks` counter.
 
 ---
 

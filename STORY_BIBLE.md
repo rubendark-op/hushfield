@@ -56,7 +56,7 @@ These are never told to the player in a lore dump. You figure them out by playin
 3. **Residents see the town as it was.** The bus in Wen's garage is "brand new" to him; to you it's rusted. Posters look fresh to them and yellowed to you. *This is the main visual hint.*
 4. **The lamps keep the sun up.** They burn the memories of outsiders who settled in. When a lamp goes out, the sun slips a little lower.
 5. **Settling in is how you get taken.** Drinking the decaf, sleeping in town, or calling it "home" loosens your memories. Small things go first, then people.
-6. **The Dimmers live in long shadows.** They're the leftovers of outsiders who were almost entirely used up. They don't kill you. They take one memory at a time.
+6. **The Dimmers live in long shadows.** They're the leftovers of outsiders who were almost entirely used up. They can't enter lamplight. If one catches you, it takes a memory: the newest journal clue you haven't acted on gets violently blacked out, and later you can only say *"...I forgot."* (Full rules in [JOURNAL.md](JOURNAL.md).)
 7. **Only people with their memories can see June.** Outsiders see her clearly. Residents look right through her. Every memory the player loses makes her fainter. *(Gameplay hook: she fades as your `memoriesLost` goes up.)*
 8. **Things from "after" leak in.** These are objects from the future that can't exist yet: dry things Ezra fishes out, a report in Brandt's glovebox dated Oct 15, and a log entry in Silas's book he doesn't remember writing. Residents shrug them off. You shouldn't.
 
@@ -307,6 +307,7 @@ These are never named in the game. They're in the shapes of things, so attentive
 | **The Long Shift** | You take Walt's coat and keep the lamps lit. Theo leaves, and you don't. | Saving someone by disappearing. |
 | **Stay Awhile** | You drink the decaf and forget. June fades in front of you. You're the next Kit. | Comfort as a trap. |
 | **Quiet Hours** | You let the town keep waiting, and sit with Theo in the evening forever. | Peace without truth. |
+| **Eight Names** (variant) | Nightfall, but you forget the ninth name at the roll call. The sun sets on everyone except June. You look back, and she waves. | Almost isn't enough. |
 | **Static** (secret) | June talks to the *player*, not the avatar, and asks you to stop coming back. | Who's really keeping the loop going? |
 
 ---
