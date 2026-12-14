@@ -333,3 +333,15 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 - **Part budget:** 1,497 -> 899 parts in the house. Invisible beads removed, the 449-part ceiling fan and its light kit replaced by a 25-part fan, the 134-part kitchen bowl light replaced by a 5-part one, and the floating wall switch deleted.
 - **Animations:** published and wired up (see `animation/README.md`).
 - The place file itself is not in this repo; removed parts are kept in ServerStorage (`Removed_INT001`, `Rollback_INT001`) inside the place.
+
+## Update 2026-12-14 (place v70): dialogue, portraits, barks, signage
+
+- **Dialogue:** every resident in [DIALOGUE.md](DIALOGUE.md) draft 3 is coded into `ServerStorage.Hushfield.DialogueData` (14 residents, the tape, the memorial). Each has the "I'm {name}." intro, return lines and an exit line. Ray and Dot share one scene. June has the fourth-wall ladder (once-only opening lines by risk, loop, awareness and ending). Old data kept in `ServerStorage.Hushfield` as `DialogueData_preBatch1`, `_preBatch2`, `_preCore`; old story state as `StoryState_preLadder`.
+- **StoryState:** new flags `looped` (loop 2+) and `ended<Ending>`. `loopsSeen` also rises on every join, so a first visit counts as 1 (June's loop-3 lines use `loopsSeen >= 3`).
+- **Portrait sprite:** the dialogue box shows the speaker's real R6 rig (ViewportFrame) above the nameplate on the left, with the `HushIdle` loop, `HushTalk` while the text types and a small hop. Choices sit to the right of it. Old client in `ServerStorage.Hushfield.DialogueClient_prePortrait`.
+- **Barks:** `BarkData` / `BarkServer` / `BarkClient`. Short lines every 20-40 s as bubbles for players within 32 studs; never repeats the last line; story reactions (glance at the water after `broadcastTruth`, "getting a little dim" after `brokeLamps`, Mabel drops "any minute now" after `mabelConfronted`). Workspace attribute `BarkDebug` shortens the timers.
+- **Triggers:** `BoothRing` (phone booth rings after you've met Pearl, sets `boothRinging`); `LamplighterGate` (Lamplighter's talk prompt stays off until June's Elm Row line sets `heardElmRow`).
+- **Signage:** folder `Workspace.Hushfield.Town.Signage`: a bus stop sign and timetable by the shelter, and Gazette headlines on the 7 newspaper boxes. Delete the folder to remove it. Text is readable up close only.
+- **Not done:** `caughtByDimmer` is never set (no Dimmer exists in the place); no phone-ring sound (SFX tool not available); no barks for the Lamplighter. DataStore is blocked in Studio, so flags do not persist between test sessions. Full conversations were not played through by hand; node links and entry logic were checked by script.
+- **Thumbnail:** separate branch `feature/thumbnail-pipeline` (`thumbnail/`). The 4K render, Figma composition and Photopea pass are paused; the seated-character render is paused.
+- Live script copies are in `studio_scripts/` (Studio stays the source of truth).
