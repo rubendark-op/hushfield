@@ -153,13 +153,19 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 - December 13, 2026: **the Dimmers can catch you and take a memory.** The newest journal clue you haven't acted on is violently blacked out, and when a conversation needs it you can only say "...I forgot." This can change endings (the new **Eight Names** ending) and makes June fade. Memories can be won back by re-finding the clue, through June, or from a co-op friend.
 - December 13, 2026: the player will have a **journal** with one-line, lowercase direction hints.
 
+- December 13, 2026: **June's fourth wall.** Everyone waits for you to introduce yourself, but June already knows your name. She climbs a ladder: risk ("you're trading down"), futility ("same rock, same hill"), then talking to *you* and not your character. She never mentions buttons or the game by name. Between loops the journal resets, leaving faint indentations: you learn it, then forget it all over again.
+
 **Open**
 1. **Playthrough length:** 30 to 45 minutes is suggested.
-2. **June's fourth-wall breaking:** light or heavy?
 
 ---
 
 ## Changelog
+
+### December 13, 2026 (June and the loop)
+- Every first meeting now has "I'm {name}." with a reply from each resident in their own voice. June never gives you the chance: "Huh. Hi, {name}."
+- Rewrote June: a futility thread ("Sooner or later you'll figure it all out. Then you'll forget."), a five-rung fourth-wall ladder, and her notebook now holds your name with a tally mark for every loop.
+- The journal resets each loop into faint pressed-in indentations, plus "...this feels familiar." Added Sisyphus to the literature echoes.
 
 ### December 13, 2026 (journal and Dimmers)
 - New **JOURNAL.md**: the journal (about 30 entries in the player's own lowercase voice, each pointing to the next person or place), the Dimmer rules (a silent-lamp tell, no entering lamplight, they give up at the light), how memories are chosen, blacked out and won back, every "...I forgot." moment, and what happens at 1 to 4 memories lost.

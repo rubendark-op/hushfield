@@ -144,8 +144,10 @@ There are 17 characters: 16 you can talk to, plus Theo. Each one has a **voice c
 - **Waiting for:** someone to say her real name. She doesn't know it either.
 - **What's going on:** she's the new girl from the bus. Nobody learned her name, so the town can't hold her in memory. People look straight through her. She's used to it. You're the first person in a long time who looks back.
 - **Mechanic:** she fades as you lose memories. If you drink the decaf, she'll ask why you're looking past her.
+- **She knows your name.** Everyone else waits for you to introduce yourself; June says it first: "Hi, {name}."
+- **She's the voice of the loop.** She's fond of you and honest that this might be futile: "Sooner or later you'll figure it all out. Then you'll forget. Then figure it out again." Her fourth-wall lines climb a ladder from risk, to futility, to talking to *you* rather than your character (see DIALOGUE.md).
 - **Never:** says a last name or talks about her family. She has no answer for either.
-- **Echo:** the lame child in *The Pied Piper of Hamelin*, the one left behind. Also Eurydice: "don't look back."
+- **Echo:** the lame child in *The Pied Piper of Hamelin*, the one left behind. Eurydice: "don't look back." And Sisyphus, which she says outright: "Same rock, same hill."
 
 ### The Lamplighter (Walt Embry), the bus driver
 - **Voice:** slow, heavy and plain, with long pauses. Bus-driver words like "next stop", "mind the step" and "my riders". He's not cryptic. He's lost.
@@ -167,7 +169,7 @@ There are 17 characters: 16 you can talk to, plus Theo. Each one has a **voice c
 - **Echo:** the Lotus-Eaters in *The Odyssey*. She ate, forgot, and stopped wanting to leave.
 
 ### Mayor Hollis Reed, 58
-- **Voice:** a polished people-pleaser. He speaks in slogans and toasts, uses your name a little too soon, and turns everything into "community."
+- **Voice:** a polished people-pleaser. He speaks in slogans and toasts, repeats your name the second he hears it, and turns everything into "community."
 - **Waiting for:** Toby to give the welcome speech. "Kid wrote it himself. Wouldn't let me read it."
 - **Leak:** a ribbon-cutting scissors for the **Route 9 bypass, 1985**, the highway that will take the traffic away and leave Hushfield off the map.
 - **Never:** lets a silence last.
@@ -294,6 +296,7 @@ These are never named in the game. They're in the shapes of things, so attentive
 | ***The Odyssey*, the Lotus-Eaters** | Kit, and the decaf: eat, forget, stay. |
 | **Washington Irving, *Rip Van Winkle*** | You wake on a bench with time out of joint, and a town that doesn't notice. |
 | **Emily Dickinson** | June's dashes; the patient carriage that "kindly stopped." |
+| **Greek myth: Sisyphus** | The loop itself. You learn everything, the town takes it, and you push the same rock up again. June names it. |
 | **Robert Frost, *Nothing Gold Can Stay*** | The golden hour that can't last. Hank's fields. |
 | **F. Scott Fitzgerald, *The Great Gatsby*** | Ezra's green lantern across the water. |
 

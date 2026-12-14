@@ -23,6 +23,30 @@ Draft 3. Only Mabel knows; everyone else is about to have a future. Who these pe
 
 ---
 
+## Introductions
+Every first meeting has the choice **"I'm {name}."** It goes first, because introducing yourself is what a polite stranger does. Each resident answers in their own voice, and then the scene goes on as written. That's the one time each of them says your name.
+
+**June is the exception.** You never get the chance. She says your name before you can.
+
+| Who | After "I'm {name}." |
+|---|---|
+| Mabel | "{name}. Pretty. Sit down, {name}, before you fall over." *(loop 2+: "I know, hon. Sit.")* |
+| Deacon | "On air I'd say, give it up for {name}! ...Sorry. Habit." |
+| Brandt | "{name}. I'll remember that. Probably not. Long evening." |
+| Kit | "{name}! Love it. I had a name like that once— ha, I mean a friend did." |
+| Hollis | "{name}! Great name. Strong name. You'd win an election with that name!" |
+| Agnes | "Thank you, {name}. Introducing oneself is good manners. Most people skip it." |
+| Silas | "Noted." *He writes it in the log.* "Arrival, 7:42. {name}." |
+| Wen | "Wen." *He nods. That's the whole introduction.* |
+| Pearl | "Lovely to meet you, {name}. I'll put you through if anyone calls." |
+| Ray and Dot | **Ray:** "{name}! Welcome!" **Dot:** "Writing that down. We like to know who's in the store." |
+| Hank | "Uh huh. Still callin' you city." |
+| Ezra | "{name}. Good fishin' name. Pull up a bucket." |
+| Walt | "Rider's name?" *He checks a list only he can see.* "...Not on my list." |
+| June | *(You don't get to. "Hi, {name}.")* |
+
+---
+
 # The core cast
 
 ## The tape (wake at the bus shelter)
@@ -183,18 +207,21 @@ Draft 3. Only Mabel knows; everyone else is about to have a future. Who these pe
 
 ---
 
-## June: the swings in Pinecrest Park. *Only outsiders can see her.*
-*Sharp, dry, sideways. Deflects with jokes. Poems in lowercase with dashes.*
+## June: the swings in Pinecrest Park. *Only outsiders can see her. She already knows your name.*
+*Sharp, dry, sideways. Deflects with jokes. Poems in lowercase with dashes. She's the voice of the loop: tired, fond and honest that this might be pointless.*
 
-**First meeting**
-`[start]` "...You're looking at me." *She lowers the notebook.* "Huh. Nobody looks at me." → sets `metJune`
-- "Why wouldn't they?" → `[unseen]` *(new)*
-- "What are you writing?" → `[notebook]`
+**First meeting** *(you never get to introduce yourself to June. She says it first.)*
+`[start]` "...You're looking at me." *She lowers the notebook.* "Huh. Hi, {name}." → sets `metJune`
+- "How do you know my name?" → `[how]` *(new)*
 - "Have you seen my brother?" → `[theo]` · sets `heardTheoSwings`
+- "What are you writing?" → `[notebook]`
 
-`[unseen]` "Dunno. New girl. I wave, they look past me. Like I'm weather."
-`[unseen2]` "Mr. Pike walked right through my shadow once. Said 'chilly evening.'" → `[notebook]`
-`[theo]` "Red jacket? Drew a bus on the slide. He saw me. So that's two of you." → `[notebook]`
+`[how]` "You were about to tell me. You tell everybody. Very polite."
+`[how2]` "I just skipped the part where you say it. Saves us both time." → `[unseen]`
+`[unseen]` "Also, nobody else can see me. New girl. I wave, they look past me."
+`[unseen2]` "Mr. Pike walked through my shadow once. Said 'chilly evening.'" → `[notebook]`
+`[theo]` "Red jacket? Drew a bus on the slide. He saw me too. So that's two of you."
+`[theo2]` "You'll find him. You usually do. That's not the hard part." → `[notebook]`
 `[notebook]` "Poems. Bad ones. You can read one if you ask nice."
 - "Can I read one? Please?" → `[poem]` · sets `juneTrust`
 - *[Wait for her to look away. Read it.]* → `[snoop]` · sets `readJunesNotebook`
@@ -202,31 +229,54 @@ Draft 3. Only Mabel knows; everyone else is about to have a future. Who these pe
 
 `[poem]` **June's notebook:** "the bus is late — the town is kind — / it keeps a seat — for me — / behind —"
 `[poem2]` "Don't tell Mabel I write about the bus. She's the only one who flinches."
-`[snoop]` **June's notebook:** "{name}. that's what it says above your head. white letters. i can see them."
-`[snoop2]` "...You read that without asking. Wow. Noted."
+`[snoop]` **June's notebook:** *Your name, over and over, down the page. Each one has a tally mark next to it.*
+`[snoop2]` "...You read that without asking. Wow." *She closes it.* "I count you. Somebody should."
 
 **Coming back**
 `[again]` "Still seeing me? Good. Checking."
 - "Can I read another one?" → `[poem]` · sets `juneTrust`
 - "Just checking on you." → `[checking]`
+- "Is any of this worth it?" → `[worth]` *(new)*
 `[checking]` "Nobody checks on me. That's... new. Don't make it weird."
+`[worth]` "Honestly? You trade memories for clues. Then the town takes the clues back."
+`[worth2]` "Sooner or later you'll figure it all out. Then you'll forget. Then figure it out again."
 
 `[trusted]` *(after a poem)* "Okay. Real talk. Deacon gets letters he doesn't read out. The real ones."
 `[trusted2]` "Make him read one straight. Then watch everyone's faces." → sets `juneToldLetters`
 `[trusted3]` "And Elm Row's lamps... when they flicker I almost remember my name."
 `[trustedLater]` "Still here? Good. The swings squeak less when you're around."
 
-`[fading]` *(after you drink the decaf; new)* "Hey. You're looking past me. Like they do." *She waves.* "...Over here."
+`[fading]` *(after you drink the decaf, or memoriesLost goes up)* "Hey. You're looking past me. Like they do." *She waves.* "...Over here."
+`[notYetName]` *(if you try to say her name before Act 3)* "Don't. Not yet. If you're wrong, I don't think I get another one."
 
 `[knows]` *(after you snooped)* "I know you read it, {name}. You'll do it again next time. You always do."
 - "Next time?" → `[knows2]` · adds `juneAware +1`
 - "I'm sorry." → `[knowsSorry]` · adds `juneAware +1`
-`[knows2]` "You leave. You come back. Everything resets except me. I'm keeping count now."
+`[knows2]` "You leave. You come back. Everything resets except me. I'm keeping count."
 `[knowsSorry]` "Don't be. Just remember me after you close this. Someone has to."
 
-**Barks:** "Squeak, squeak." · "You can still see me, right?" · "Don't look at the other swing." · *(when a resident walks past)* "See? Nothing."
+### June's fourth-wall ladder
+She never mentions buttons, servers or the game by name. She talks about *you*: the person who keeps coming back. Each rung unlocks once and plays as her opening line the next time you talk to her.
 
-*Hints:* P (Mr. Pike, Deacon, Mabel; Theo saw her) · L (the empty seat in her poem; she knows your name) · E (the Pied Piper's child left behind; Emily Dickinson's dashes and carriage; Eurydice: "look at me") · F/H (Elm Row; "new girl")
+| Rung | When | Line |
+|---|---|---|
+| **0. She knows your name** | First meeting | "Huh. Hi, {name}." |
+| **1. Risk** | After your first Dimmer catch | "Was that worth it? A clue for a memory. You're trading down." |
+| **1. Risk** | After `brokeLamps` | "Every lamp you break, the dark gets bigger. You know what lives in the dark." |
+| **1. Risk** | After `broadcastTruth` | "Everyone's outside now, looking at the water. You did that. Brave. Or dumb." |
+| **2. Futility** | Loop 2, first talk | "You learned all of this last time. Then you forgot it. Then you came back." |
+| **2. Futility** | Loop 2, after a clue | "You knew that already. You're getting faster. That's sort of sad." |
+| **2. Futility** | Loop 3 | "Same rock, same hill. You push it up, the town rolls it down." |
+| **3. You, not them** | `juneAware ≥ 1` | "Your character forgets every time. You don't, do you? That's cheating. Kind of." |
+| **3. You, not them** | `juneAware ≥ 1`, Loop 3 | "I don't think you come back for Theo anymore. I think you can't stop." |
+| **3. You, not them** | After any ending | Short and specific: Stay Awhile → "You drank it. I watched you stop seeing me." · Long Shift → "Tall looks bad on you." · Quiet Hours → "That was nice. That was the worst part." |
+| **4. Static** | The secret ending | She speaks straight to the player. *(See STORY_FLOW, the Static scene.)* |
+
+**In co-op,** June only ever says the name of the player she's talking to, and her ladder follows that player's own loops.
+
+**Barks:** "Squeak, squeak." · "You can still see me, right?" · "Don't look at the other swing." · *(when a resident walks past)* "See? Nothing." · *(loop 2+)* "Hi again, {name}."
+
+*Hints:* P (Mr. Pike, Deacon, Mabel; Theo saw her) · L (she knows your name; the tally marks next to it) · F ("sooner or later you'll figure it out") · E (the Pied Piper's child left behind; Emily Dickinson; Eurydice; Sisyphus: "same rock, same hill")
 
 ---
 
@@ -302,7 +352,7 @@ Draft 3. Only Mabel knows; everyone else is about to have a future. Who these pe
 ## Mayor Hollis Reed: the gazebo
 *Campaign smile. Slogans. Uses your name too soon. "Community."*
 
-`[start]` "{name}! Welcome, welcome. Hollis Reed. Mayor. You picked the right evening to visit!" → sets `metHollis`
+`[start]` "Welcome, welcome! Hollis Reed. Mayor. You picked the right evening to visit!" → sets `metHollis`
 - "What's happening tonight?" → `[party]`
 - "My brother is missing." → `[missing]`
 - "Just looking around." → `[leave]`

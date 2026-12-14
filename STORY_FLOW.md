@@ -216,6 +216,7 @@ Each one is **one line** of text, and every set fills one hint thread. They're s
 
 | Loop | What changes |
 |---|---|
+| **Every loop** | The journal resets to its first line. Last loop's entries are faint indentations in the paper, and rediscovered clues are written on top of them ("...this feels familiar"). See JOURNAL.md. |
 | **2** | The tape says "Me again." Mabel: "There's my regular." Without being asked, she pours you a cup you didn't order. June remembers you. There are more tally marks on the bench. |
 | **3** | Kit says "Wait, have we met?" and means it. The empty swing has a notebook on it. Pearl's booth rings the moment you arrive. |
 | **After any ending** | The ending card for that ending can be replayed from the title screen's gallery. June comments on the ending you chose. |

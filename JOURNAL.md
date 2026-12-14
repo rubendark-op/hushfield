@@ -194,7 +194,19 @@ Recovering memories lowers the count, so June can come back. *She'll mention it:
 
 ---
 
-## 6. Notes for building it (later, when gameplay resumes)
+## 6. Learning it all again (between loops)
+
+The loop's cruelest rule: **you learn it, and then you forget it all over again.**
+
+- When a loop ends, **the journal resets** to the first line, "find theo. don't drink the decaf. count the marks."
+- The old entries aren't gone. They're **pressed into the paper**, like writing that went through from the page above. The player can just barely see faint indentations where last loop's lines were.
+- When you rediscover a clue, the new entry is written **on top of its own indentation**, with a small extra line: *"...this feels familiar."*
+- Last loop's blackouts leave **scars**: patches where the paper is rough and grey. They're memories the Dimmers took for good.
+- The *player* remembers, even though the character doesn't. June calls that out: "Your character forgets every time. You don't, do you? That's cheating. Kind of."
+
+This is where the futility theme lives: the knowledge is always half there, and never quite yours.
+
+## 7. Notes for building it (later, when gameplay resumes)
 
 - Journal entries are **data on the server** (flag → entry text, survives text), the same way `DialogueData` is. Clients only get entries they've earned. The vault note *Lore Delivery Without Walls of Text* warns against shipping secrets to the client.
 - Lost memories are stored as `lost_<flag>` flags. Dialogue choices with `need = { flag }` check for `lost_<flag>`, and when it's set they show "...I forgot." with a `forgot` branch.
