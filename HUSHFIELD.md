@@ -162,6 +162,37 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 
 ## Changelog
 
+### December 14, 2026 (the town rebuilt in the blocky style)
+- **Direction ("Robloxify"):** the town is built the way blocky showcase builds are. That means plain Parts placed by hand at slight off-angles, chunky silhouettes, matte Roblox materials and stepped shapes in place of smooth meshes. Blender meshes and AI textures are out.
+- **Trees (178):** `BlockKit.tree`. Each one is a thin bent trunk of 2–3 tilted blocks, branches fanning out, and canopies of flat LeafyGrass slabs stacked at random yaw and tilt. Kinds:
+  - Maple (layered, some turning orange);
+  - Elm (tall umbrella);
+  - Dead (grey, jagged);
+  - Horizon (cheap, 4 parts);
+  - Reeds (tilted blades).
+- **Houses (14):** `HushBuilder.house`. Front-gable plank houses with:
+  - stepped clapboard gables and chunky slate roof slabs with fascia and ridge;
+  - a brick chimney and slightly crooked shutters;
+  - a porch with posts, railing, a shed roof, steps, a chair, a plant and a porch lamp;
+  - lit or dark rooms behind the front windows.
+- **Main Street, both sides:**
+  - South: Kessler's, Hardware & Feed, the Lamplight Diner, the Post Office, Pruitt's Barber and the Public Library.
+  - North: The Hushfield Gazette, the County Sheriff, Corner Drug & Soda, Savings & Loan, Five & Dime, the Laundromat and Bait & Tackle.
+- **Landmarks:** `BlockLandmarks`.
+  - Church: plank nave with stained glass, pews and chandeliers; a belfry with a bell; a stepped spire turned 45° every other block.
+  - Water tower: braced legs, catwalk, tank, rust streaks and a red beacon.
+  - Grain elevator: four concrete silos, a rusty headhouse, a slanted conveyor and "HUSHFIELD CO-OP".
+  - School: brick, with a columned portico, stepped pediment and bell cupola.
+  - Depot: big bracketed eaves, a bay window, a platform with lamps and benches, and a clock stopped at 7:42.
+  - WHSH 1170: an ON AIR light and a red and white lattice mast.
+  - Lamp House: the keeper's house plus a stone tower with a glowing lantern room.
+  - **Memorial and Bus Shelter are unchanged,** because they carry story prompts.
+- **Rebuild scripts** (edit-time, in `ServerStorage.HushfieldMap`): `BuildMainStreet`, `BuildHouses`, `BuildLandmarks` (each takes an optional single key), and the kits `HushBuilder`, `BlockKit` and `BlockLandmarks`.
+  - All replaced meshes are parked in `ServerStorage.OldMeshTown`, so it can be undone.
+- The Lamplighter was nudged 3.5 studs back, out of the new cream house's back wall.
+- **Playtest:** 60 fps and no new errors. The Town now has about 10.2k parts and 133 lights.
+- **Still mesh:** vehicles, poles and wires, lamps, the park gazebo and swing frame, small props, the rail and the ground meshes. These are the next candidates.
+
 ### December 14, 2026 (lighting revamp, Roblox-native Main Street) — place v43
 - **Lighting was suffocating.** That came from the fog and the colour grade, not from Lighting.Technology:
   - Atmosphere is thinner (Density 0.3, Haze 2.2) with a warmer sky. Exposure is 0.3 and Saturation 0.2.
