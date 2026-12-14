@@ -1,8 +1,10 @@
 # Hushfield
 
-An original psychological-thriller story game for Roblox. The sun is setting over a small rural town, and it never finishes setting. The full story and characters are in [STORY_BIBLE.md](STORY_BIBLE.md) (not in this repo yet).
+An original psychological-thriller story game for Roblox. The sun is setting over a small rural town, and it never finishes setting. The full story, town and characters are in [STORY_BIBLE.md](STORY_BIBLE.md). The dialogue scripts are in [DIALOGUE.md](DIALOGUE.md).
 
 *Last updated: December 13, 2026*
+
+> **Gameplay is paused (December 13, 2026)** while the story is fleshed out. See [STORY_BIBLE.md](STORY_BIBLE.md) and [DIALOGUE.md](DIALOGUE.md).
 
 > This file is the single source of truth for the project. Update the **Status**, **Known issues** and **Changelog** sections at the end of every work session.
 
@@ -21,19 +23,24 @@ An original psychological-thriller story game for Roblox. The sun is setting ove
 - **Core loop:** explore, talk to residents, make choices that set hidden story flags, find clues, and reach one of five endings at the Memorial by the reservoir.
 
 ### Characters
-| Character | Who they are | Where you find them |
-|---|---|---|
-| **Mabel Orrin** | A sweet middle-aged waitress at the Lamplight Diner. She made the deal. Her daughter was on the bus. | Hands clasped, near the shops |
-| **Deacon Pruitt** | The soft-spoken evening voice of WHSH 1170 AM. He softens what the Listener says. | Kneeling in prayer |
-| **Officer Lyle Brandt** | A sad deputy who waved the bus onto the back road and buried the Route 9 report. | Leaning on his cruiser with a toothpick and a Zippo |
-| **June (Juniper Vale)** | A 17-year-old poet who slowly realizes she's in a story. | On a swing in the park with her notebook |
-| **The Lamplighter** | An impossibly tall man who tends the lamps. He was the bus driver. | By the Lamp House (meant to be unlockable, see Known issues) |
-| **Theo** | Your 10-year-old brother in a red jacket who draws on everything. You don't meet him until the end. | Drawings, tapes, glimpses |
+There are 17 characters (up from 6). Each one's voice card, wants and secrets are in [STORY_BIBLE.md](STORY_BIBLE.md#6-the-cast).
+
+| Core cast | New townsfolk |
+|---|---|
+| **Mabel Orrin**: owner of the diner; she made the deal | **Kit Moreno**: a waitress who used to be an outsider |
+| **Deacon Pruitt**: the WHSH 1170 host who edits the Listener's letters | **Mayor Hollis Reed**: sealed the crash report |
+| **Officer Lyle Brandt**: the deputy who rerouted the bus | **Agnes Whitlow**: the teacher who knows all nine names |
+| **June**: the girl on the swings, the forgotten ninth child | **Silas Crane**: the stationmaster waiting for the 7:43 |
+| **The Lamplighter (Walt Embry)**: the bus driver | **Wen Hart**: the mechanic rebuilding the bus |
+| **Theo**: your little brother | **Pearl Abernathy**: waiting by the phone booth for her son's call |
+| | **Ray and Dot Kessler**: the general store; the till is $2 short |
+| | **Hank Dobbs**: the farmer who won't harvest |
+| | **Ezra Pike**: the fisherman who saw the bus go in |
 
 ### Endings
 | Ending | What it means | Needs (story flags) |
 |---|---|---|
-| **Nightfall** (true ending) | The names are read, the sun finally sets, and you walk Theo to the bus | `broadcastTruth`, `brokeLamps`, `juneTrust`, `refusedDecaf` |
+| **Nightfall** (true ending) | Agnes reads the nine names on air, the sun finally sets, and you walk Theo to the bus | `broadcastTruth`, `brokeLamps`, `juneTrust`, `refusedDecaf` |
 | **The Long Shift** | You take the Lamplighter's coat and become him | `followedLamplighter`, `hasRouteReport`, not `broadcastTruth` |
 | **Stay Awhile** | You forget, and pour the next stranger a cup | `drankDecaf` |
 | **Quiet Hours** | Nothing changes. You stay with Theo. It's nice, and that's the worst part | `burnedReport`, `readScript` |
@@ -87,9 +94,14 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 
 ## Roadmap (about 12 weeks, a few sessions a week)
 
-**Phase 1: Lock the prototype (this week)** ← *current*
+**Story pass (now)** ← *current; gameplay paused*
+- Grow the town to 17 characters with voice cards, a timeline and a relationship web. *(Draft 2 written.)*
+- Rewrite all dialogue to sound natural, using the LihFolk dialogue rules. *(Draft 2 written.)*
+- Next: review the drafts, add Elm Row and spots for the new characters on the map, then load the new dialogue into `DialogueData`.
+
+**Phase 1: Lock the prototype** *(paused)*
 - ~~Fix the Memorial and re-enable the intro tape.~~ Done.
-- Decide how the Lamplighter unlocks and build it.
+- Build the Lamplighter's unlock: option (b), after June's Elm Row line (`juneToldLetters`). *(Decided; building paused.)*
 - Play the full loop from the title screen to all five endings, and note anything confusing or boring.
 - Final wording pass on the dialogue for the sunset version.
 
@@ -133,15 +145,23 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 **Made**
 - December 13, 2026: Hushfield stays as the **frozen 7:42 PM sunset**. The true ending is **Nightfall**.
 
+- December 13, 2026: the Lamplighter unlocks after **June mentions the Elm Row lamps** (option b). Option (c) would have made the true ending impossible on a first playthrough.
+- December 13, 2026: the cast grows from 6 to 17. In Nightfall, **Agnes** reads the names (it used to be Mabel). The game is set in October 1994, and the town is stuck at Oct 14, 1983, 7:42 PM.
+
 **Open**
-1. **How the Lamplighter unlocks:** (a) after talking to all four other characters (recommended), (b) after June mentions the lamps, or (c) only on a second playthrough.
-2. **The Dimmers:** can they actually catch you, or do they only scare you?
-3. **Playthrough length:** 30 to 45 minutes is suggested.
-4. **June's fourth-wall breaking:** light or heavy?
+1. **The Dimmers:** can they actually catch you, or do they only scare you?
+2. **Playthrough length:** 30 to 45 minutes is suggested.
+3. **June's fourth-wall breaking:** light or heavy?
 
 ---
 
 ## Changelog
+
+### December 13, 2026 (story pass)
+- Paused gameplay to flesh out the story, using the LihFolk vault's narrative notes (*Writing Dialogue for Roblox Players*, *Lore Delivery Without Walls of Text*, *Genre Playbook: Horror and Story*).
+- New **STORY_BIBLE.md**: the core theme, an 1871–1994 timeline, the rules of the evening, 18 places, the nine children, 17 characters with voice cards, a relationship map, a glossary, open questions and retired canon.
+- New **DIALOGUE.md**: rewrote every existing conversation in each character's voice, kept the game's flag names, and added first conversations and barks for 11 new characters.
+- Decided the Lamplighter's unlock (option b).
 
 ### December 13, 2026 (Phase 1 fixes)
 - **The Memorial works again.** The new map's `Town.Landmarks.Memorial` is tagged `StoryNPC` with `NpcId = "Memorial"`, prompt "Kneel" and a 12-stud range, so the endings can be reached.
