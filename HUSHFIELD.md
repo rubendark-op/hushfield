@@ -72,19 +72,23 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 ---
 
 ## Known issues (fix these first)
-1. **No ending can be reached.** The new map's Memorial (`Town.Landmarks.Memorial`) has no `StoryNPC` tag or `NpcId = "Memorial"`, so it has no prompt. Only the backup map's Memorial is tagged.
-2. **The intro tape is switched off.** It was commented out when the title screen was added (`DialogueServer`, `playIntro`). It should play after BEGIN.
-3. **The Lamplighter is not hidden.** He's visible and talkable at the Lamp House. His unlock still needs deciding and building.
-4. **Dialogue names places the new map doesn't have:** Elm Row, the Lamplight Diner and the WHSH radio booth. Either add them or reword the lines.
+1. **The Lamplighter is not hidden.** He's visible and talkable at the Lamp House. His unlock still needs deciding and building.
+2. **Elm Row doesn't exist on the new map,** but June and the Lamplighter talk about it (and the true ending needs you to break its lamps). Either name a street Elm Row or reword the lines. *(The Lamplight Diner, the radio station, the sheriff's office, the gazebo and the swings are on the map.)*
+3. **Mabel and Deacon stand outside, not in their buildings.** The diner is at about (-66, -41) and the radio station at about (74–100, -43 to -54).
+4. **Saves don't persist in Studio playtests** because Studio API access is off (`StudioAccessToApisNotAllowed`). The game falls back to memory, so this is fine, but turn on *Game Settings → Security → Enable Studio Access to API Services* to test saving between sessions.
 5. **The marketing art shows the old night look.**
 6. **Old leftovers:** `ServerStorage.Hushfield.DialogueClient_v1` and `OldMap_Backup` can be deleted once the new map is confirmed.
+
+**Fixed**
+- ~~No ending could be reached: the new Memorial had no talk prompt.~~ Fixed December 13, 2026.
+- ~~The intro tape was switched off after the title screen was added.~~ Fixed December 13, 2026.
 
 ---
 
 ## Roadmap (about 12 weeks, a few sessions a week)
 
 **Phase 1: Lock the prototype (this week)** ← *current*
-- Fix the Memorial and re-enable the intro tape (Known issues 1 and 2).
+- ~~Fix the Memorial and re-enable the intro tape.~~ Done.
 - Decide how the Lamplighter unlocks and build it.
 - Play the full loop from the title screen to all five endings, and note anything confusing or boring.
 - Final wording pass on the dialogue for the sunset version.
@@ -138,6 +142,12 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 ---
 
 ## Changelog
+
+### December 13, 2026 (Phase 1 fixes)
+- **The Memorial works again.** The new map's `Town.Landmarks.Memorial` is tagged `StoryNPC` with `NpcId = "Memorial"`, prompt "Kneel" and a 12-stud range, so the endings can be reached.
+- **The intro tape plays after BEGIN.** `TitleIntro` sends `"titleDone"` to `DialogueServer` when the title closes, and the tape starts 2.5 seconds later. After an ending's respawn it plays again without the title screen. The tape is now anchored to the new `BusShelter`.
+- Gave `Memorial` and `BusShelter` a PrimaryPart.
+- Tested in a playtest: the tape showed after BEGIN, and the Memorial prompt opened its "Not yet" line. No script errors.
 
 ### December 13, 2026 (later)
 - Reviewed the live Studio place and rewrote this file to match it. The story is now the frozen sunset, the map was rebuilt, and the title screen, area moods, footsteps and living world were added in an earlier session.
