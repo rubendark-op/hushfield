@@ -4,7 +4,7 @@ The single source of truth for Hushfield's story, town and people. Every new cha
 
 *Last updated: December 13, 2026 · Draft 3 (one person knows; everyone else is waiting)*
 
-Dialogue scripts are in [DIALOGUE.md](DIALOGUE.md). The project plan is in [HUSHFIELD.md](HUSHFIELD.md).
+Dialogue scripts are in [DIALOGUE.md](DIALOGUE.md). How the story plays out (acts, clues, ending scenes, collectibles) is in [STORY_FLOW.md](STORY_FLOW.md). The project plan is in [HUSHFIELD.md](HUSHFIELD.md).
 
 ---
 
@@ -101,7 +101,7 @@ Each family is waiting for one of them. That's what makes the town a real place.
 | 6 | **Ellie Pruitt** | 8 | Uncle Deacon Pruitt | She always calls in a song request when she gets home. |
 | 7 | **Rosie Orrin** | 8 | Mabel Orrin | Her pie is under the glass dome. She always has pie first. |
 | 8 | **Lucy Dobbs** | 7 | Grandpa Hank Dobbs | She's driving the tractor at sunup. |
-| 9 | **The new girl ("June")** | 12 | *The Vales, Elm Row (gone)* | Nobody's waiting for her, because nobody learned her name. |
+| 9 | **Nora Vale ("June")** | 12 | *The Vales, Elm Row (gone)* | Nobody's waiting for her, because nobody learned her name. |
 
 ---
 
@@ -334,7 +334,7 @@ These are never named in the game. They're in the shapes of things, so attentive
 |---|---|---|
 | What is the Listener? | Drowned Stillmere: a whole village that wanted company after the flood. Mabel asked it for "not yet", and it's been happy to keep everyone. | A post-launch chapter (the reservoir). |
 | Does anyone else know? | Only Mabel. Ezra *saw* it, but forgot on the walk up the hill. His fishing is his memory trying to surface. | Ezra's late-game scene. |
-| Who is June? | The Vales' daughter, new that week. Her real name is the ninth line Agnes never filled in. | Nightfall. |
+| Who is June? | **Nora Vale**, the Vales' daughter, new that week. Hers is the ninth line Agnes never filled in. Clues: Toby's speech cards, Ezra's poetry ribbon, the NORA'S ROOM box on Elm Row. | Nightfall, when you say it during the roll call. |
 | Who painted SOON on the tank? | Mabel, in year 1. It's a promise she made to Rosie. | A clue item (a paint can at the diner). |
 | What happens to the town after Nightfall? | Outside, Hushfield emptied in 1984 and was bypassed by Route 9. The evening was the only place the town still existed. | The Nightfall ending card. |
 | How many times has the player been here? | At least 3. The tally marks match. | Second loop on. |

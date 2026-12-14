@@ -467,7 +467,7 @@ Draft 3. Only Mabel knows; everyone else is about to have a future. Who these pe
 - "I'll leave you to it." → `[leave]`
 
 `[catch]` "Lunchbox, mostly. Little shoe once. Comes up dry as Sunday. Ain't that somethin'."
-`[catch2]` "Kids droppin' things off the bridge again. Here, keep this one." *A fair ribbon.* → sets `hasRibbon` *(new)*
+`[catch2]` "Kids droppin' things off the bridge again. Here, keep this one." *A fair ribbon: "1st Prize · Poetry · N. Vale."* → sets `hasRibbon` *(new)*
 `[lantern]` "Wave the fair bus home every year. Hold the light up so they see it 'cross the water."
 `[lantern2]` "I fished here when it was a valley, y'know. Church is right under us."
 

@@ -1,6 +1,6 @@
 # Hushfield
 
-An original psychological-thriller story game for Roblox. The sun is setting over a small rural town, and it never finishes setting. The full story, town and characters are in [STORY_BIBLE.md](STORY_BIBLE.md). The dialogue scripts are in [DIALOGUE.md](DIALOGUE.md).
+An original psychological-thriller story game for Roblox. The sun is setting over a small rural town, and it never finishes setting. The full story, town and characters are in [STORY_BIBLE.md](STORY_BIBLE.md). The dialogue scripts are in [DIALOGUE.md](DIALOGUE.md). How it all plays out is in [STORY_FLOW.md](STORY_FLOW.md).
 
 *Last updated: December 13, 2026*
 
@@ -158,6 +158,10 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 ---
 
 ## Changelog
+
+### December 13, 2026 (story flow)
+- New **STORY_FLOW.md**: three acts (The Evening, Any Minute Now, Not Yet), three clue threads that give every one of the 17 characters a job in the plot, updated ending requirements, the five ending scenes written out, 6 collectible sets and what changes on later loops.
+- June's real name is **Nora Vale**. You piece it together from Toby's speech cards, Ezra's poetry ribbon and a moving box on Elm Row, and say it during Agnes's roll call.
 
 ### December 13, 2026 (story pass, Draft 3)
 - Reworked the story so Mabel is the only one who knows. The rest of the town lives one minute before the future, and parents leave conversations because "my kid's home any minute."
