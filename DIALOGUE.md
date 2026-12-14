@@ -2,7 +2,7 @@
 
 Draft 3. Only Mabel knows; everyone else is about to have a future. Who these people are is in [STORY_BIBLE.md](STORY_BIBLE.md).
 
-*Last updated: December 13, 2026 · not in the game yet (gameplay is paused for the story pass)*
+*Last updated: December 14, 2026 · coded into the game (see `studio_scripts/`); `caughtByDimmer` and the ring sound are still unwired*
 
 ## House rules
 **From the LihFolk dialogue notes**
