@@ -162,6 +162,16 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 
 ## Changelog
 
+### December 14, 2026 (character idles, swing)
+- **Four more animations** from the pipeline:
+  - `HushWring` (Mabel): hands knotted at the apron, a snap glance up the road.
+  - `HushArmsCrossed` (Brandt, Ray): sizes you up, then looks away.
+  - `HushFidget` (Theo): hands behind the back, heel-toe rocking, kicks the dirt.
+  - `HushSwingSit` (June).
+- **The park swing frame had no seats.** Added `Town.Park.SwingFrame.Swings`: two wooden seats on chains. June now sits on one and the other hangs empty.
+- `NpcIdle` falls back to the model's name when its NpcId has no entry. `AnimIds` lists all 9 animations.
+- **Studio tip:** the command bar caches `require` results. To rebuild an animation, call `require(AnimBuilder:Clone())`.
+
 ### December 14, 2026 (custom R6 animations from Blender)
 - **New pipeline in `animation/`** (see `animation/README.md`). Animations are defined in Python, keyed onto the "Blender R6" rig, rendered to `animation/previews/`, and rebuilt in Studio as KeyframeSequences.
 - **Five animations** in the reference reels' style (pose-to-pose, holds, head-led acting, relaxed walk): `HushWalk`, `HushIdle`, `HushWait` (watch check, "any minute now"), `HushShadeEyes` and `HushTalk`.

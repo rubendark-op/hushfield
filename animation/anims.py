@@ -205,7 +205,105 @@ def shade():
     return {"name": "HushShadeEyes", "loop": True, "priority": "Idle", "frames": add(frames, breathe)}
 
 
-ALL = [walk, idle, wait, talk, shade]
+# ---------------------------------------------------------------- WRING (Mabel: hands knotted at the apron, glances at the road)
+def wring():
+    n = 240  # 8 s
+    hands = {"RightShoulder": (52, 46, -6), "LeftShoulder": (50, -46, 6), "Neck": (-14, 0, 0), "Root": (-3, 0, 0)}
+    keys = [
+        (0,   hands, "inout"),
+        (70,  {**hands, "Neck": (-16, 3, 1)}, "inout"),
+        (80,  {**hands, "Neck": (-2, -30, -2), "Root": (-1, -5, 0)}, "snap"),    # looks up the road...
+        (120, {**hands, "Neck": (-1, -32, -2), "Root": (-1, -5, 0)}, "inout"),   # ...holds...
+        (134, {**hands, "Neck": (-18, -4, 0), "Root": (-4, 0, 0)}, "inout"),     # ...looks back down. nothing.
+        (200, {**hands, "Neck": (-15, 2, 1)}, "inout"),
+        (240, hands, "inout"),
+    ]
+    frames = keyed(n, keys)
+
+    def rub(i):
+        t = 2 * math.pi * i / n
+        r = math.sin(t * 6)          # hands working over each other
+        b = math.sin(t * 3)
+        return {
+            "RightShoulder": [2.5 * r, 3 * r, 0],
+            "LeftShoulder": [-2.5 * r, -3 * r, 0],
+            "RootPos": [0, 0.025 * b, 0],
+            "Root": [0.6 * b, 0, 0],
+        }
+    return {"name": "HushWring", "loop": True, "priority": "Idle", "frames": add(frames, rub)}
+
+
+# ---------------------------------------------------------------- ARMS CROSSED (Brandt, Ray)
+def crossed():
+    n = 210  # 7 s
+    base = {"RightShoulder": (84, 50, -4), "LeftShoulder": (78, -48, 4), "Root": (1.5, 0, 0), "Neck": (-2, 0, 0),
+            "RightHip": (0, 0, 3), "LeftHip": (0, 0, -3)}
+    keys = [
+        (0,   base, "inout"),
+        (90,  {**base, "Neck": (-1, 4, 0)}, "inout"),
+        (100, {**base, "Neck": (3, 22, 4), "Root": (1.5, 6, 0)}, "snap"),      # sizes you up
+        (150, {**base, "Neck": (4, 23, 4), "Root": (1.5, 6, 0)}, "inout"),
+        (162, {**base, "Neck": (-4, -2, 0)}, "snap"),                            # looks away
+        (210, base, "inout"),
+    ]
+    frames = keyed(n, keys)
+
+    def breathe(i):
+        t = 2 * math.pi * i / n
+        b = math.sin(t * 3)
+        w = math.sin(t)
+        return {"RootPos": [0.03 * w, 0.03 * b, 0], "Root": [0.8 * b, 0, 1.2 * w],
+                "RightShoulder": [1.2 * b, 0, 0], "LeftShoulder": [1.2 * b, 0, 0]}
+    return {"name": "HushArmsCrossed", "loop": True, "priority": "Idle", "frames": add(frames, breathe)}
+
+
+# ---------------------------------------------------------------- FIDGET (Theo: hands behind back, rocking, looking around)
+def fidget():
+    n = 180  # 6 s
+    base = {"RightShoulder": (-24, -32, -2), "LeftShoulder": (-24, 32, 2), "Neck": (-4, 0, 0)}
+    keys = [
+        (0,   base, "inout"),
+        (30,  {**base, "Neck": (-2, 26, 6)}, "snap"),     # what's over there
+        (60,  {**base, "Neck": (-2, 28, 6)}, "inout"),
+        (70,  {**base, "Neck": (6, -20, -6)}, "snap"),    # and there
+        (104, {**base, "Neck": (7, -22, -6)}, "inout"),
+        (116, {**base, "Neck": (-12, 0, 0)}, "inout"),    # kicks at the dirt
+        (124, {**base, "Neck": (-14, 0, 0), "RightHip": (24, 0, 0)}, "snap"),
+        (132, {**base, "Neck": (-14, 0, 0), "RightHip": (-6, 0, 0)}, "snap"),
+        (140, {**base, "Neck": (-14, 0, 0), "RightHip": (20, 0, 0)}, "snap"),
+        (150, {**base, "Neck": (-10, 0, 0)}, "inout"),
+        (180, base, "inout"),
+    ]
+    frames = keyed(n, keys)
+
+    def rock(i):
+        t = 2 * math.pi * i / n
+        r = math.sin(t * 6)          # heel-toe rocking
+        return {"RootPos": [0, 0.06 * max(0.0, r), 0], "Root": [2.0 * r, 0, 0],
+                "RightHip": [-2.0 * r, 0, 0], "LeftHip": [-2.0 * r, 0, 0]}
+    return {"name": "HushFidget", "loop": True, "priority": "Idle", "frames": add(frames, rock)}
+
+
+# ---------------------------------------------------------------- SWING SIT (June: on the swing, holding the chains, kicking her feet)
+def swing():
+    n = 120  # 4 s
+    frames = []
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        s = math.sin(t)
+        k = math.sin(t * 2)
+        p = blank()
+        p["RightHip"] = [86 + 14 * s, 0, 2]
+        p["LeftHip"] = [86 + 14 * math.sin(t + 0.5), 0, -2]
+        p["RightShoulder"] = [128 + 3 * s, 0, -7]    # hands up on the chains
+        p["LeftShoulder"] = [128 + 3 * s, 0, 7]
+        p["Root"] = [5 * s, 0, 0]                    # gentle rock back and forth
+        p["Neck"] = [-6 - 3 * s + 1.5 * k, 6 * math.sin(t * 0.5), 2 * math.sin(t * 0.5)]
+        frames.append(p)
+    return {"name": "HushSwingSit", "loop": True, "priority": "Idle", "frames": frames}
+
+
+ALL = [walk, idle, wait, talk, shade, wring, crossed, fidget, swing]
 
 
 if __name__ == "__main__":

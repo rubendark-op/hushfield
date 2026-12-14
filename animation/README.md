@@ -19,6 +19,10 @@ The animations are written once as R6 joint rotations, keyed onto the community 
 | HushWait | 10 s loop | Silas, Pearl, Wen, Hollis, Dot: looks down the road, checks the watch ("any minute now") |
 | HushShadeEyes | 6 s loop | Ezra, Hank, Agnes: shades the eyes against the sun |
 | HushTalk | 4 s loop | Any NPC while a player is talking to it (layered over the idle) |
+| HushWring | 8 s loop | Mabel: hands knotted at the apron, a glance up the road |
+| HushArmsCrossed | 7 s loop | Brandt, Ray |
+| HushFidget | 6 s loop | Theo: rocking, looking around, kicking the dirt |
+| HushSwingSit | 4 s loop | June, on the park swing |
 
 Style notes from the reference reels: pose-to-pose with holds, snappy eases, the head does the acting, arms trail the legs, and a relaxed walk with a small arm swing.
 
