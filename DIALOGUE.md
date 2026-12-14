@@ -1,131 +1,148 @@
 # Hushfield: Dialogue Scripts
 
-Draft 2 of the voice pass. Who these people are is in [STORY_BIBLE.md](STORY_BIBLE.md).
+Draft 3. Only Mabel knows; everyone else is about to have a future. Who these people are is in [STORY_BIBLE.md](STORY_BIBLE.md).
 
 *Last updated: December 13, 2026 · not in the game yet (gameplay is paused for the story pass)*
 
-## House rules (from the LihFolk dialogue notes)
+## House rules
+**From the LihFolk dialogue notes**
 - **18 words or fewer per screen.** Sentences under 12 words.
 - **At most 3 screens before the player acts.** First meetings stay under about 50 words.
-- **People talk *to* you.** They react to what you said. They don't monologue or recite lore.
+- **People talk *to* you.** They react to what you said. No monologues and no lore dumps.
 - **Every choice gets a different reply, and there's always a way out.** The likely choice goes first.
-- **The player stays neutral.** Choices are plain and short. The townsfolk carry the personality.
-- **Use the player's name only at the big moments.** At most once per character.
-- **Nobody says "night".** It's always "the evening" or "this evening".
+- **The player stays neutral.** The townsfolk carry the personality.
+
+**Hushfield's own rules**
+- **Nobody but Mabel knows.** Residents are sincere. They're not hiding the crash; they just don't know it happened.
+- **Everyone leans toward the future.** Every resident mentions something about to happen. Parents often leave a conversation because their kid is "home any minute."
+- **Every conversation plants at least two hints.** The kinds are: **F**uture, **H**istory, **P**eople, **L**eak (from "after"), and **E**cho (literature or myth). Each scene lists them under *Hints*, so they can be checked during the review.
+- **Nobody says "night"** (except Hank, once, and it lands).
 
 ## How to read this
-`[node]` is the node id for `DialogueData`. **→ sets:** lists the story flags a line or choice sets. Flag names match the current game, so the scripts drop straight in. New flags are marked *(new)*. *Italics* are narration (`speaker = ""`).
+`[node]` is the node id for `DialogueData`. **→ sets:** lists the story flags. Flag names match the current game. New flags are marked *(new)*. *Italics* are narration.
 
 ---
 
 # The core cast
 
 ## The tape (wake at the bus shelter)
-
-`[wake]` *You wake up on a bus shelter bench. The sun is sitting on the cornfields.*
-`[wake2]` *It isn't moving. Your watch says 7:42. So does the clock on the depot.*
-`[wake3]` *There's a cassette in your pocket. The label's in your handwriting.*
-`[wake4]` **The tape:** "It's me. You. Theo's here somewhere. Find him. And don't drink the decaf." → sets `introSeen`
+`[wake]` *You wake on a bus shelter bench. The sun sits on the cornfields. It isn't moving.*
+`[wake2]` *Your Walkman has a tape in it. The label's in your handwriting. You press play.*
+`[wake3]` **The tape:** "It's me. You. October '94, I think. Theo's here. Find him."
+`[wake4]` **The tape:** "Don't drink the decaf. And count the marks on the bench." → sets `introSeen`
 
 **Second loop and later**
-`[again]` *The bench again. 7:42 again. There are more tally marks scratched into the wood than you remember.*
-`[again2]` **The tape:** "Okay. It's me again. Trust June. Don't trust the coffee. And count the marks."
+`[again]` *The bench again. More tally marks than you remember. Some look fresh.*
+`[again2]` **The tape:** "Me again. Trust June. Don't trust the coffee. And don't look back."
+
+*Hints:* L (1994 Walkman in a 1983 town) · E (*Rip Van Winkle*: waking with time out of joint; Orpheus: "don't look back") · P (June)
 
 ---
 
-## Mabel Orrin: the Lamplight Diner
-*Warm. Everything's an offer. Food instead of answers.*
+## Mabel Orrin: the Lamplight Diner. *The only one who knows.*
+*Warm, everything's an offer, food instead of answers. To the town she means "soon." To you, now and then, she means "never."*
 
 **First meeting**
-`[start]` "Oh, look at you. Sit, hon, before you fall down." → sets `metMabel`
-`[start2]` "First cup's on the house. Second one too, honestly."
+`[start]` "Oh, look at you. Sit, hon, before you fall over." → sets `metMabel`
+`[start2]` "You picked the corner booth. Everybody new does. Well— everybody."
 - "I'm looking for my little brother." → `[askTheo]`
-- "Why does every clock say 7:42?" → `[askTime]`
+- "Why doesn't that clock have hands?" → `[askTime]`
 - "I'm okay, thanks." → `[leave]`
 
-`[askTheo]` "Little guy, red jacket? Kids wander in off the late bus all the time."
-`[askTheo2]` "They always turn up. Usually hungry. Let's get you sorted first." → `[offer]`
+`[askTheo]` "Red jacket? Kids come in off the late buses all the time. They always turn up."
+`[askTheo2]` "Let's get you sorted first. Then we'll find him. Promise." → `[offer]`
+`[askTime]` "Didn't need 'em. It's always the good minute in here." *She smiles at the clock.* → `[offer]`
 
-`[askTime]` "That old thing? Been stuck since before Kit started. Nobody's in a hurry here." → `[offer]`
-
-`[offer]` "Here. Decaf. You've got that look like you haven't slept in a week."
+`[offer]` "Here. Decaf. You look like you walked a long way."
 - "Thanks." *(drink it)* → `[drink]` · sets `drankDecaf`, adds `memoriesLost +1`
 - "I'm good, thanks." → `[refuse]` · sets `refusedDecaf`
 - *[Pour it out.]* → `[pour]` · sets `refusedDecaf`, `defiedMabel`
 
-`[drink]` "There we go. Better, right? ...Now, what were you looking for, hon?"
+`[drink]` "There we go. Better? ...Now, what was it you came in for, hon?"
 - "I... don't remember." → `[drinkForget]`
 - "My brother. Theo." → `[drinkHold]`
 
-`[drinkForget]` "That's alright. It'll come back. Or it won't, and you'll be fine."
-`[drinkHold]` "Theo. That's a good name. You hang onto that, okay?"
-`[refuse]` "Suit yourself. Pot's always on. You'll want it eventually."
+`[drinkForget]` "That's alright. Nothing here's in a hurry. Least of all you."
+`[drinkHold]` "Theo. Good name. You hold on to that as long as you can."
+`[refuse]` "Suit yourself. Pot's always on. It's been on a long while."
 `[pour]` *The coffee spreads across the checkered tile. Mabel watches it for a long moment.*
-`[pour2]` "...You did that last time, too. Same spot. Kit, hon, grab a mop?"
+`[pour2]` "...Same spot as last time. Kit, hon? Mop."
 
 **Coming back**
-`[usual]` *(after drinking)* "There's my regular. Your booth's open. It's always open."
-`[again]` "Back again? Sit down. Pie's fresh. It's always fresh."
+`[usual]` *(after drinking)* "There's my regular. Corner booth's yours. Always has been."
+`[again]` "Back again? Pie's fresh. Pie's always fresh."
+- "Who's the pie under the glass for?" → `[pie]` *(new)*
+- "Who sits at the big booth?" → `[booth]` · sets `askedBooth` *(new)*
 - "What's in the shadows?" → `[dimmers]`
-- "Who sits at the big empty booth?" → `[booth]` *(new)*
 - "See you, Mabel." → `[leave]`
 
-`[dimmers]` "Nothing worth worrying about. Just stay where the lamps are, hon. Humor me."
-`[booth]` "Nobody, hon. It's reserved." *She straightens a napkin that's already straight.* → sets `askedBooth` *(new)*
+`[pie]` "My girl. She has pie first, before supper. Don't tell anyone I allow it."
+`[booth]` "Fair kids. Nine of 'em. They'll be starving when they get in."
+`[booth2]` *She straightens a napkin that's already straight.* "Any minute now."
+`[dimmers]` "Nothing worth fussing about. Stay where the lamps are. Humor an old waitress."
 
-**The confrontation** (after Brandt gives you the report)
+**Confrontation** (after you take Brandt's report)
 `[confront]` "...Where'd you get that?" → sets `mabelConfronted`
-`[confront2]` "Lyle. Of course. That man can't throw away a receipt."
-`[confront3]` "Four thousand evenings I've poured coffee in this room. Rosie's seat's still warm."
+`[confront2]` "That's tomorrow, hon. Tomorrow doesn't come here. I made sure of that."
+`[confront3]` "Four thousand evenings. Nobody's had to hear it. Not Pearl. Not Hollis. Not me."
 - "Help me end it." → `[ally]` · sets `mabelAlly`
 - "You're feeding my brother to the lamps." → `[hostile]` · sets `mabelHostile`
 
-`[ally]` "If the sun goes down, somebody has to say their names. ...Agnes should. She knew them best."
-`[hostile]` "Then you'd better find him before the lamps do. Kit, show them out."
+`[ally]` "If it gets dark, somebody has to call the roll. Agnes always did."
+`[ally2]` "...Rosie's pie will finally go cold. I'd like to see that, I think."
+`[hostile]` "Then find him before the lamps do. Kit, show them out. Gently."
 
-**Barks** (as you pass): "Coffee's on, hon." · "Mind the step, it's wet." · "Kit, table four!" · "You look peaky. Eat something."
+**Barks:** "Coffee's on, hon." · *(to Pearl)* "Any minute now, Pearl." · "Kit, table four!" · "Mind the step. It's always wet." · *(after `mabelConfronted`)* "Rosie's booth..."
+
+*Hints:* L (clock with no hands; "same spot as last time") · F ("any minute now", said by the only one who knows it's a lie) · P (Rosie, Kit, Pearl, Hollis, Agnes) · E (Miss Havisham: the stopped clock and the pie under glass; Lethe: the coffee that makes you forget)
 
 ---
 
 ## Deacon Pruitt: WHSH 1170 AM
-*On air: smooth and folksy. Off air: jittery, starts sentences twice, jokes to cope.*
+*On air: smooth, folksy, "friend". Off air: jittery, starts sentences twice, jokes to cope.*
 
 **First meeting**
-`[start]` "—and that's the weather, same as always. ...Oh! Oh. Hi. You can't be in here." → sets `metDeacon`
-`[start2]` "I mean, you *can*. It's just— the light's on. That means live."
+`[start]` "—and that's your weather, golden as ever. ...Oh! Hi. You can't be in here." → sets `metDeacon`
+`[start2]` "I mean, you *can*. The light's on, though. That means we're live."
 - "Who are you talking to?" → `[who]`
 - "What's that humming in the static?" → `[hum]` · sets `heardHum`
 - "Sorry. I'll go." → `[leave]`
 
-`[who]` "Hushfield, friend. Every radio in town. Whole town listens to me. ...Some of it listens back."
-`[hum]` "You— you hear that too?" *He turns the volume down.* "Let's keep that between us. Please."
+`[who]` "All of Hushfield, friend. Every kitchen radio. Big evening, Founders' Night."
+`[who2]` "Kids are due back any minute. My niece calls in her song request. Every time."
+`[hum]` "You hear that too?" *He turns it down.* "Old timers say it's the church bell. Under the lake."
+`[hum2]` "Don't, uh. Don't mention it on air. Folks are in a party mood."
 
 **Coming back**
-`[letters]` "Okay. It's letters hour. I'm, uh. I'm not great at letters hour."
-`[letters2]` "Could you hold the mic? My hands do a thing."
-`[letters3]` *He gives you two pages. One is neatly typed. The other is in a handwriting that leans like it's falling.*
+`[letters]` "It's letters hour. I'm not great at letters hour. My hands do a thing."
+`[letters2]` "Hold the mic for me? Just for this bit."
+`[letters3]` *He gives you two pages. One is neatly typed. One is in a handwriting that leans like it's falling.*
 - "Read the typed one." → `[script]` · sets `readScript`
 - "Read the other one. On air." → `[truth]` · sets `broadcastTruth`
 - "Why are there two?" *(only if June told you)* → `[whyTwo]` · sets `askedWhyTwo`
 
-`[whyTwo]` "June told you. Course she did. ...I clean them up. The real ones would scare folks."
-`[whyTwo2]` "And scared people run. And there's nowhere to run here, friend." → back to `[letters3]`
+`[whyTwo]` "A listener sends 'em. No return address. Weird stuff. I clean it up before I read it."
+`[whyTwo2]` "Folks want music on Founders' Night. Not... that." → back to `[letters3]`
 
-`[script]` **WHSH 1170:** "A listener writes: lovely evening, Hushfield. Keep your porch lights on. Be kind to new folks."
-`[scriptAfter]` "Thank you. Really. Calm's the kindest thing we've got."
+`[script]` **WHSH 1170:** "A listener writes: lovely evening, Hushfield. Keep the porch lights on for the fair kids."
+`[scriptAfter]` "Perfect. Thank you. Calm's the kindest thing a radio can do."
 
 `[truth]` **WHSH 1170:** "THE LAMPS ARE LOW. BRING ME THE NEW ONE. THE SMALL ONE WHO DRAWS ON WALLS."
-`[truth2]` *All along Main Street, porch lights snap on. Doors open. People come out to listen.*
-`[truth3]` "Oh no. Oh, they *heard* that." *He laughs, and it cracks.* "Eleven years. Thank you."
+`[truth2]` *All along Main Street, porch lights snap on. People step outside. They look toward the water.*
+`[truth3]` "That's a crank, folks. Just a crank. Stay tuned." *Off mic:* "...It signed it with Ellie's song."
 
-`[after]` "Phones won't stop ringing. Nobody's saying anything. Just... breathing. Progress?"
+`[after]` "Phones won't stop. Nobody talks. They just breathe. Then a bell. Way down."
 
-**Barks:** "And now a song for a caller." · "Stay tuned, friend." · "That's not static. Don't listen to it." · "Dead air is bad air."
+**Leaving** *(his exit line)*: "Break's over. Ellie'll be calling in any minute. Same song. Always."
+
+**Barks:** "And now one for a caller." · "Stay tuned, friend." · "Dead air is bad air." · "Some new song Kit asked for. Never heard of it."
+
+*Hints:* F (Ellie's call, "the kids are due back") · H (the 1958 church bell under the lake) · P (Ellie, Kit) · L (letters from the Listener) · E (*Our Town*: the narrator voice of the town)
 
 ---
 
 ## Officer Lyle Brandt: the cruiser outside the sheriff's office
-*Tired. Short sentences. Toothpick when he's dodging. Calls you "kid".*
+*Tired, short sentences, gallows humor. Toothpick when he's dodging. "Kid."*
 
 **First meeting**
 `[start]` "Evening. You lost, kid? You've got the lost look." → sets `metBrandt`
@@ -133,109 +150,116 @@ Draft 2 of the voice pass. Who these people are is in [STORY_BIBLE.md](STORY_BIB
 - "Why are your headlights on?" → `[lights]`
 - "Just passing through." → `[passing]` *(new)*
 
-`[posters]` "Join the club." *He nods at the poster board.* "I put those up every evening."
-`[posters2]` "Every evening they're gone. Then they're back. Same nine faces. Your brother's not one of 'em."
-`[lights]` "So folks know somebody's watching. Doesn't fix anything. Makes 'em feel better."
-`[passing]` "Nobody passes through Hushfield, kid. Route 9 just loops back. Try it."
+`[posters]` "Little guy? I'll keep an eye out. Busy evening, though. Founders' Night."
+`[posters2]` "Got a checkpoint on Route 9 till the fair bus is home. Mayor's orders."
+`[lights]` "So folks know somebody's watching. Shift ends when the bus comes through."
+`[passing]` "Through to where? Route 9 just bends back around. Try it sometime."
 
 **Coming back**
-`[again]` "Talked to Mabel yet? Talk to Mabel. Everyone talks to Mabel first."
+`[again]` "Talked to Mabel yet? Do. Everybody talks to Mabel first."
 
-`[route]` *(after meeting Mabel)* "You've been to the diner. You've got coffee breath and that look."
-- "What happened on Route 9?" → `[route2]`
+`[route]` *(after meeting Mabel)* "Mabel's been giving me a look all evening. Like she's sorry for something."
+- "What's in your glovebox?" → `[glove]` *(replaces "What happened on Route 9?")*
 - "Never mind." → `[leave]`
 
-`[route2]` *He chews the toothpick for a while.* "Founders' Night. I put a checkpoint on Route 9."
-`[route3]` "Bus came through at 7:20. I waved it onto Stillmere Road. Along the water."
-`[route4]` "The report's in my glovebox. Eleven years. Can't read it. Can't toss it."
+`[glove]` *The toothpick stops.* "Paperwork. My handwriting. Dated tomorrow."
+`[glove2]` "Fifteenth of October. I don't do tomorrow's paperwork today. That's a rule."
+`[glove3]` "Haven't read it. Not gonna. You want it? Take it. Or we burn it."
 - "Let me take it." → `[take]` · sets `hasRouteReport`
-- "Let's burn it. Together." → `[burn]` · sets `burnedReport`, `brandtLoyal`
+- "Let's burn it." → `[burn]` · sets `burnedReport`, `brandtLoyal`
+- "Leave it." → `[leave]`
 
-`[take]` "Okay. Okay." *He hands it over without looking at it.* "Don't read it near me."
-`[burn]` *The paper curls on the hood of the cruiser. Brandt watches until it's ash. He looks ten years younger.*
-`[burn2]` "...Thanks, kid. I mean it. I owe you one."
+`[take]` *He hands it over without looking at it.* "Don't read it near me. Bad luck."
+`[burn]` *The paper curls on the hood of the cruiser. Brandt watches until it's ash.*
+`[burn2]` "Huh. Lighter, somehow. Thanks, kid. I owe you."
+`[gave]` "You read it yet? ...Don't tell me. I'll find out tomorrow. Like everybody."
+`[loyal]` "Need something? I'm right here. Always right here. Funny, that."
 
-`[gave]` "Still got it? Make it count."
-`[loyal]` "Need something? I'm right here. I'm always right here. That's sort of the problem."
+**Leaving:** "Bus'll be through any minute. Then I'm off. Wife's keeping supper warm."
 
-**Barks:** *(flick, snap of the Zippo)* · "Evening." · "Stay in the light, kid." · "Don't go near the water."
+**Barks:** *(Zippo flick, snap)* · "Evening." · "Stay in the light, kid." · "Bus'll be through soon."
+
+*Hints:* L (the report dated Oct 15) · F ("shift ends when the bus comes through") · P (Mabel, the mayor, his wife) · H (the Route 9 checkpoint, rerouting onto Stillmere Road) · E (the guard who sent the riders down the wrong road)
 
 ---
 
-## June: the swings in Pinecrest Park
-*Sharp, dry, sideways. Deflects with jokes. Notices everything.*
+## June: the swings in Pinecrest Park. *Only outsiders can see her.*
+*Sharp, dry, sideways. Deflects with jokes. Poems in lowercase with dashes.*
 
 **First meeting**
-`[start]` "New face. You've got the 'what day is it' look." → sets `metJune`
-- "...What day is it?" → `[day]`
+`[start]` "...You're looking at me." *She lowers the notebook.* "Huh. Nobody looks at me." → sets `metJune`
+- "Why wouldn't they?" → `[unseen]` *(new)*
 - "What are you writing?" → `[notebook]`
 - "Have you seen my brother?" → `[theo]` · sets `heardTheoSwings`
 
-`[day]` "Ha. Same one as yesterday. Don't bother asking about tomorrow." → `[notebook]`
-`[theo]` "Red jacket? Draws on stuff? He was on these swings. An hour ago. Or a year."
-`[theo2]` "Time's weird here. You'll notice." → `[notebook]`
+`[unseen]` "Dunno. New girl. I wave, they look past me. Like I'm weather."
+`[unseen2]` "Mr. Pike walked right through my shadow once. Said 'chilly evening.'" → `[notebook]`
+`[theo]` "Red jacket? Drew a bus on the slide. He saw me. So that's two of you." → `[notebook]`
 `[notebook]` "Poems. Bad ones. You can read one if you ask nice."
 - "Can I read one? Please?" → `[poem]` · sets `juneTrust`
 - *[Wait for her to look away. Read it.]* → `[snoop]` · sets `readJunesNotebook`
 - "Maybe later." → `[leave]`
 
-`[poem]` **June's notebook:** "the lamps don't hold the sun up / we do / i counted elm row's windows / one counted back"
-`[poem2]` "Don't tell Mabel I write about the lamps. She gets *so* weird about it."
-
-`[snoop]` **June's notebook:** "{name}. that's what it says above your head. white letters. i can see them now."
-`[snoop2]` "...Did you just read that without asking? Wow. Okay. Noted."
+`[poem]` **June's notebook:** "the bus is late — the town is kind — / it keeps a seat — for me — / behind —"
+`[poem2]` "Don't tell Mabel I write about the bus. She's the only one who flinches."
+`[snoop]` **June's notebook:** "{name}. that's what it says above your head. white letters. i can see them."
+`[snoop2]` "...You read that without asking. Wow. Noted."
 
 **Coming back**
-`[again]` "Back for another bad poem?"
-- "Yeah. Can I read one?" → `[poem]` · sets `juneTrust`
+`[again]` "Still seeing me? Good. Checking."
+- "Can I read another one?" → `[poem]` · sets `juneTrust`
 - "Just checking on you." → `[checking]`
-
 `[checking]` "Nobody checks on me. That's... new. Don't make it weird."
 
-`[trusted]` *(after a poem)* "Okay, real talk. Deacon doesn't read the real letters. He edits them."
-`[trusted2]` "Make him read one straight. You'll hear what's under this town." → sets `juneToldLetters`
-`[trusted3]` "And Elm Row's lamps... I think if they went out, I'd remember my real name."
+`[trusted]` *(after a poem)* "Okay. Real talk. Deacon gets letters he doesn't read out. The real ones."
+`[trusted2]` "Make him read one straight. Then watch everyone's faces." → sets `juneToldLetters`
+`[trusted3]` "And Elm Row's lamps... when they flicker I almost remember my name."
 `[trustedLater]` "Still here? Good. The swings squeak less when you're around."
 
-`[knows]` *(after you snooped)* "I know you read it, {name}. It's fine. You'll do it again next time."
+`[fading]` *(after you drink the decaf; new)* "Hey. You're looking past me. Like they do." *She waves.* "...Over here."
+
+`[knows]` *(after you snooped)* "I know you read it, {name}. You'll do it again next time. You always do."
 - "Next time?" → `[knows2]` · adds `juneAware +1`
 - "I'm sorry." → `[knowsSorry]` · adds `juneAware +1`
+`[knows2]` "You leave. You come back. Everything resets except me. I'm keeping count now."
+`[knowsSorry]` "Don't be. Just remember me after you close this. Someone has to."
 
-`[knows2]` "You leave. You come back. Everything resets except me. I notice now. Funny, right?"
-`[knowsSorry]` "Don't be. Just remember me when you close this. Someone should."
+**Barks:** "Squeak, squeak." · "You can still see me, right?" · "Don't look at the other swing." · *(when a resident walks past)* "See? Nothing."
 
-**Barks:** "Squeak, squeak." · "You again." · "The other swing's moving. Don't look." · "Write that down."
+*Hints:* P (Mr. Pike, Deacon, Mabel; Theo saw her) · L (the empty seat in her poem; she knows your name) · E (the Pied Piper's child left behind; Emily Dickinson's dashes and carriage; Eurydice: "look at me") · F/H (Elm Row; "new girl")
 
 ---
 
 ## The Lamplighter (Walt Embry): by the Lamp House
-*Slow, heavy, plain. Bus-driver words. Not cryptic, just exhausted.*
+*Slow, heavy, plain. Bus-driver words. Not cryptic: lost. He thinks he's still on the route.*
 
 **First meeting** *(unlocked after June's Elm Row line)*
-`[start]` *The pole creaks. Far up in the glare, something breathes out.* → sets `metLamplighter`
-`[start2]` "You're late. Everybody's late."
+`[start]` *The pole creaks. Far up in the glare, something breathes out. Water drips onto the lamp.* → sets `metLamplighter`
+`[start2]` "Running late. My riders are running late."
 - "Who are you?" → `[who]`
 - *[Back away slowly.]* → `[leave]`
 
-`[who]` "I drove the 4:15. County fair and back. Nine riders."
-`[who2]` "I got off. They didn't. I've been running the route since."
+`[who]` "Walt. I drive the fair run. Half past one out, home by supper."
+`[who2]` "Lamps help the bus find its way. Got to get 'em home before dark."
 
 **Coming back**
-`[walk]` "Elm Row lamps need tending. Walk with me. Mind the step."
+`[walk]` "Bus comes home down Elm Row. Lamps need tending. Walk with me. Mind the step."
 - *[Follow him.]* → `[follow]` · sets `followedLamplighter`
 - *[Let him go. Then break the Elm Row lamps.]* → `[smash]` · sets `brokeLamps`
 
-`[follow]` "Your boy's at my house. Drawing on my walls. I let him. They used to."
-`[follow2]` "He asked when the next bus is. I said soon. I always say soon." → sets `foundTheoTrail`
-`[smash]` *The glass breaks like thin ice. One by one, Elm Row goes dark. The sun slips. Somewhere high above you, something cries out.*
-`[angry]` "...The sun moved. Eleven years, and it moved. I can see all nine seats now."
-`[after]` "He asked about you. I told him you were running late."
+`[follow]` "Boy at my house. Draws buses on my walls. I let him."
+`[follow2]` "Says you're coming. Says you always come. I told him soon." → sets `foundTheoTrail`
+`[smash]` *The glass breaks like thin ice. One by one, Elm Row goes dark. The sun slips. High above you, something cries out.*
+`[angry]` "It's getting dark. It's getting dark. My riders can't see the road."
+`[after]` "Your boy drew me a bus. Drew all the windows. Nine faces. And one more."
+
+*Hints:* L (always wet) · F ("home by supper", "before dark") · H (the 1:30 fair run) · P (Theo, the riders) · E (Charon: the driver who carries riders over water; the Pied Piper leading by light)
 
 ---
 
 ## Stillmere Memorial: the finale
-`[notYet]` *Nine candles. Nine names on the stone, too worn to read. Not yet.*
-`[finale]` *The water is very still. Nine candles. Under the surface, something hums your name.*
+`[notYet]` *Nine candles. Nine names on the stone, too worn to read. Nobody in town ever looks at it. Not yet.*
+`[finale]` *The water is very still. Nine candles. Under the surface, a bell rings once, slowly.*
 - "Let the sun go down." → **Nightfall**
 - "Take the Lamplighter's coat." → **The Long Shift**
 - "Sit down. Rest awhile." → **Stay Awhile**
@@ -247,130 +271,168 @@ Draft 2 of the voice pass. Who these people are is in [STORY_BIBLE.md](STORY_BIB
 - "Okay." → **Static**
 - "No." → **Static**
 
+*Hints:* L (a memorial that shouldn't exist yet) · H (the drowned bell) · E (Orpheus and Eurydice) · "Not yet" echoes Mabel's words at the water
+
 ---
 
 # The new townsfolk
-First conversations, the clue each one gives, and barks. *New flags are proposed, not final.*
 
-## Kit Moreno: waitress, Lamplight Diner
-*Bright, over-sharing, "y'know?". Her stories trail off where her memories should be.*
+## Kit Moreno: waitress, Lamplight Diner. *An outsider from the future.*
+*Bright, over-sharing, "y'know?". Her stories trail off where the memories should be.*
 
-`[start]` "Hiii, welcome to the Lamplight! I'm Kit. Booth or counter? Booth. You're a booth person." → sets `metKit`
+`[start]` "Hiii! Welcome to the Lamplight! I'm Kit. Booth? You're a booth person." → sets `metKit`
 - "Where are you from?" → `[from]`
-- "Have you seen a kid in a red jacket?" → `[theo]`
+- "Have you seen a kid in a red jacket?" → `[theo]` · sets `heardNapkin`
 - "Just looking around." → `[leave]`
 
-`[from]` "Oh, I'm from... um. Ha. Big city. Bus came in off Route 9 and..."
-`[from2]` *She laughs. It goes on a beat too long.* "Anyway! Mabel's basically my mom now, y'know?"
-`[theo]` "Red jacket? Yes! He drew a bus on a napkin. Mabel took it. Weird, right?" → sets `heardNapkin`
-`[again]` *(if you've seen her ticket)* "You keep looking at my apron. It's just a ticket stub. Can't read the town."
+`[from]` "Oh, city. Drove in off Route 9. Had my CD player going and—"
+`[from2]` *She stops.* "Mabel says nobody's heard of CDs. Weird, right? I could swear..."
+`[from3]` "Anyway! Shift ends at eight. Eighteen minutes, y'know?"
+`[theo]` "Red jacket! Yes! Drew a bus on a napkin. Mabel took it. She takes all the drawings."
+`[again]` "You keep looking at my apron. Just a ticket stub. Can't read the town on it."
 
-**Barks:** "Refill?" · "Love your outfit, y'know?" · "Mabel says don't go out back." · "Wait, have we met?"
+**Leaving:** "Table four's waving. Eighteen minutes, then I'm free! ...Where do I go after, again?"
+
+**Barks:** "Refill?" · "Love your outfit. Very... future?" · "Mabel says don't go out back." · "Wait, have we met?"
+
+*Hints:* L (CD player, "future" outfit: she's from after) · F ("shift ends at eight") · P (Mabel takes Theo's drawings) · E (the Lotus-Eaters: she ate, forgot, and stayed)
 
 ---
 
 ## Mayor Hollis Reed: the gazebo
-*Campaign smile. Slogans. Uses your name too soon. Turns everything into "community".*
+*Campaign smile. Slogans. Uses your name too soon. "Community."*
 
-`[start]` "{name}! Welcome, welcome. Hollis Reed. Mayor. Founders' Night is tomorrow, you'll stay?" → sets `metHollis`
-- "Tomorrow? It's always this evening." → `[tomorrow]`
+`[start]` "{name}! Welcome, welcome. Hollis Reed. Mayor. You picked the right evening to visit!" → sets `metHollis`
+- "What's happening tonight?" → `[party]`
 - "My brother is missing." → `[missing]`
-- "Maybe." → `[leave]`
+- "Just looking around." → `[leave]`
 
-`[tomorrow]` *The smile holds.* "Ha! And what a long, lovely evening it's been."
-`[missing]` "Hushfield takes care of its own. If he's here, he's safe. That's community."
-`[toby]` *(after Agnes tells you about Toby)* "I don't... discuss the unfortunate business. Enjoy the bunting." → sets `hollisDodged`
+`[party]` "Founders' Night! The minute the fair bus gets in, my boy Toby gives the welcome."
+`[party2]` "Wrote it himself. Won't let me read it. Gets that from his mother."
+`[missing]` "Hushfield looks after its own. Ask our deputy. Good man. Follows orders."
+`[scissors]` *(talk again)* "Like my scissors? Ribbon-cutting next spring. Route 9 bypass. Progress!"
+`[scissors2]` "Our Town, Our Future. I said that in '71. Still true."
 
-**Barks:** "Big night tomorrow!" · "Smile, it's Hushfield!" · "Have you met our deputy? Good man." · *(practicing)* "Friends, neighbors..."
+**Leaving:** "Excuse me. Toby'll be here any second, and I've lost his index cards."
+
+**Barks:** "Big evening!" · "Smile, it's Hushfield!" · *(rehearsing)* "Friends, neighbors, fair kids..." · "Where are those index cards?"
+
+*Hints:* F (Toby's speech; the 1985 bypass, which will kill the town) · H (the 1971 centennial) · P (Toby, the deputy, his wife) · E (*Our Town*'s slogan; *The Lottery*: civic smiles)
 
 ---
 
 ## Agnes Whitlow: Hushfield School
 *Precise, stern, dry wit. Complete sentences. Corrects your grammar. Never lies.*
 
-`[start]` "Young person. You're standing on the step. Either come in or don't." → sets `metAgnes`
+`[start]` "Young person. You're standing on my step. In or out." → sets `metAgnes`
 - "Can I come in?" → `[may]`
-- "Is this a school?" → `[school]`
+- "What's all the decoration for?" → `[party]`
 - "Sorry, wrong door." → `[leave]`
 
 `[may]` "*May* I come in. Yes, you may. Wipe your feet."
-`[school]` "It was. It's a classroom with nine desks. I keep them dusted."
-`[desks]` "Field trip. October 14th, 1983. I signed every permission slip myself."
-- "What happened to them?" → `[happened]`
-- "Who were they?" → `[names]` · sets `agnesNames` *(new)*
+`[party]` "My class is at the county fair. I take attendance the moment they're back."
+`[party2]` "Nine desks. Eight names." *She taps the sheet.* "The new girl. I'll learn hers Monday."
+- "Who are they?" → `[names]` · sets `agnesNames` *(new)*
+- "What's the poster?" → `[comet]`
+- "I'll let you work." → `[leave]`
 
-`[happened]` "Nobody in this town will say it. I won't say it first. Ask the deputy."
-`[names]` "Toby. Owen. Mikey. Danny. Sam. Ellie. Rosie. Lucy. And..." *She stops.* "And one more."
-`[names2]` "I've never once forgotten a student's name. Isn't that strange."
+`[names]` "Toby. Owen. Mikey. Danny. Sam. Ellie. Rosie. Lucy." *She stops at the blank line.*
+`[names2]` "I've never once forgotten a student's name. I'd hate to start now."
+`[comet]` "Halley's Comet. Back in 1986. I saw it in 1910, as a girl. I intend to see it again."
 
-**Barks:** "Walk, don't run." · "Posture." · "That's 'whom', young person." · "Nine desks. Still nine."
+**Leaving:** "Excuse me. Attendance is at eight o'clock sharp. I am never late."
+
+**Barks:** "Walk, don't run." · "Posture." · "That's 'whom', young person." · "Nine desks."
+
+*Hints:* F (attendance at eight; Halley's Comet in '86) · H (Halley's last visit in 1910) · P (all eight names; the blank ninth) · L (the blank line is June) · E (Dickinson: "the School, where Children strove / At Recess")
 
 ---
 
 ## Silas Crane: the depot
 *Fussy, exact. Times and platforms. Checks his watch mid-sentence. Never says "late".*
 
-`[start]` "Platform's that way. The 7:43 is due in..." *He checks his watch.* "One minute." → sets `metSilas`
+`[start]` "Platform's that way. The 7:43 is due in—" *He checks his watch.* "One minute." → sets `metSilas`
 - "What's the 7:43?" → `[bus]`
-- "What does the log say?" → `[log]` *(after Brandt's route talk)*
+- "Can I see your log?" → `[log]` *(after talking to Brandt)*
 - "Thanks." → `[leave]`
 
-`[bus]` "School bus. County fair run. On time. It's always on time."
-`[log]` "My log is *accurate*." *There's a page with the eraser marks rubbed almost through.*
-`[log2]` "...7:20. Rerouted, Stillmere Road. Deputy's orders. I wrote it. I keep un-writing it." → sets `sawSilasLog` *(new)*
+`[bus]` "Fair bus. Stops here first. My grandson Owen logs it in himself. Insists."
+`[bus2]` "They say they'll close this line by '85. They've said that since '58."
+`[log]` "My log is *accurate*." *He turns it toward you anyway.*
+`[log2]` "'7:20 – rerouted, Stillmere Rd.' ...That's my hand. I didn't write that." → sets `sawSilasLog` *(new)*
+`[log3]` "The deputy didn't consult me. Nobody consults me."
 
-**Barks:** "On time." · "One minute out." · "Mind the yellow line." · "Owen would've known the number."
+**Leaving:** "One minute out. If you'll excuse me, I like to be on the platform."
+
+**Barks:** "On time." · "One minute out." · "Mind the yellow line." · "Owen'll want the pencil."
+
+*Hints:* F (one minute out, forever) · H (rail lines closing in the '80s; 1958) · L (the log entry he didn't write) · P (Owen, Brandt) · E (*Waiting for Godot*)
 
 ---
 
-## Wen Hart: Hart's Garage, by the old school bus
-*Quiet, practical. Talks about parts, never feelings. Wipes his hands.*
+## Wen Hart: Hart's Garage
+*Quiet, practical. Parts, not feelings. Wipes his hands. Never looks at the bus while he talks about it.*
 
-`[start]` "Careful. Floor's slick." *He doesn't look up from the engine.* → sets `metWen`
+`[start]` "Careful. Floor's slick." *He doesn't look up from the bench.* → sets `metWen`
 - "Is that a school bus?" → `[bus]`
-- "What are you fixing?" → `[fixing]`
+- "What are you working on?" → `[work]`
 - "I'll let you work." → `[leave]`
 
-`[bus]` "Was. Pulled her out of the reservoir myself. Took a while."
-`[fixing]` "Steering column. Third time. Thing is—" *He stops.* "Steering was fine. Always was."
-`[fixing2]` "Walt didn't steer into that water. Something pulled her. Nobody asks me." → sets `wenSteering` *(new)*
+`[bus]` "The spare. Brand new. Not a scratch on her." *To you, it's rusted through. Reeds hang from the wheel wells.*
+`[work]` "Main bus pulls left on the bend. Told Walt twice. He'll bring her in Monday."
+`[work2]` "Sam's helping me fix it. Saturday. She's gonna drive one someday. Watch." → sets `wenSteering` *(new)*
 
-**Barks:** "Hand me that wrench." · "Almost done." · "Sam wanted to drive her." · "Don't touch the seats."
+**Leaving:** "Gotta lock up. Sam'll be home soon, starving. Fair food's no food."
+
+**Barks:** "Hand me that wrench." · "Pulls left." · "Monday." · "Sam's gonna love this."
+
+*Hints:* F (Monday, Saturday, "someday") · L (the rusted bus he sees as new) · P (Walt, Sam) · H (the bend on Stillmere Road)
 
 ---
 
 ## Pearl Abernathy: the phone booth
-*Sweet, patient switchboard voice. Brittle underneath. Keeps one eye on the booth.*
+*Sweet, patient operator voice, brittle underneath. Keeps one eye on the booth.*
 
-`[start]` "Hold, please— oh! Sorry, dear. Habit. Waiting on a call." → sets `metPearl`
-- "From who?" → `[who]`
+`[start]` "Hold, please— oh! Sorry, dear. Thirty years on a switchboard. Habit." → sets `metPearl`
+- "Are you waiting for a call?" → `[who]`
 - "Can I use the phone?" → `[phone]`
 - "Hope it comes." → `[leave]`
 
-`[who]` "My Mikey. He promised he'd call from the fair. He's a good boy. He'll call."
-`[phone]` "Oh, it doesn't call *out*, dear. It only rings in. Never for me, though."
-`[ring]` *(the booth rings when you're near)* "...It's for you, dear. It's always for the new ones." → sets `answeredBooth` *(new)*
+`[who]` "My Mikey. He promised to call from the fair before the bus left."
+`[who2]` "He's a good boy. A little forgetful. He'll call."
+`[phone]` "Oh, it doesn't call out, dear. Only rings in. They're putting in touch-tone next spring."
+`[ring]` *(the booth rings near you)* "...It's for you, dear. Long distance. A little boy." → sets `answeredBooth` *(new)*
+`[ring2]` **Theo (on the line):** "Hey! It's me! The tall man's house has SO many lamps—" *Click.*
+`[ring3]` **Pearl:** "...Not Mikey, then. That's alright. He'll call."
 
-**Barks:** "Hold, please." · "Any minute now." · "Putting you through." · "That ring wasn't for me."
+**Leaving:** "I'd better stay by it, dear. He'll call any second."
+
+**Barks:** "Hold, please." · "Any second now." · "Putting you through." · "That ring wasn't for me."
+
+*Hints:* F (Mikey's call; touch-tone phones next spring) · H (thirty years on a switchboard) · P (Mikey; Theo on the line) · L (the booth only rings for outsiders)
 
 ---
 
 ## Ray and Dot Kessler: Kessler's General Store
-*Ray: loud, punny, "no harm done". Dot: clipped, counts out loud, the honest one. Both talk in the same scene.*
+*Ray: loud, punny, "no harm done". Dot: clipped, counts out loud, the honest one. One scene, two voices.*
 
 `[start]` **Ray:** "Welcome to Kessler's! If we don't have it, you don't need it!" → sets `metKesslers`
-`[start2]` **Dot:** "We have everything. Fourteen, fifteen... the bunting is not for sale."
-- "Why all the bunting?" → `[bunting]`
+`[start2]` **Dot:** "Fourteen, fifteen... We close at eight. Founders' Night."
 - "Have you seen a kid?" → `[kid]`
+- "Big party tonight?" → `[party]`
 - "Just browsing." → `[leave]`
 
-`[bunting]` **Ray:** "Founders' Night! Big order. Any day now. No harm done!"
-`[bunting2]` **Dot:** "It's been 'any day now' for a very long time, Raymond."
-`[kid]` **Dot:** "A boy took crayons off the rack. I let him." **Ray:** "We're a generous store!"
-`[till]` *(talk again)* **Dot:** "Till's two dollars short. Every evening. I count it every evening." → sets `dotTill` *(new)*
-`[till2]` **Ray:** "Dot." **Dot:** "Danny took it for fair tickets. I never said a word."
+`[kid]` **Dot:** "Boy in red took crayons off the rack. I let him." **Ray:** "We're a generous store!"
+`[party]` **Ray:** "Biggest of the year! Then next year, the new mall out by the interstate!"
+`[party2]` **Dot:** "The mall will close us, Raymond." **Ray:** "No harm done!"
+`[till]` *(talk again)* **Dot:** "The till's two dollars short. Danny took it for bus fare." → sets `dotTill` *(new)*
+`[till2]` **Ray:** "Boy's ten, Dot." **Dot:** "He'll own up at supper. Any minute now."
+
+**Leaving:** **Dot:** "Excuse us. Danny's home soon, and he and I are discussing two dollars."
 
 **Barks:** **Ray:** "Bargains!" · **Dot:** "Don't touch that." · **Ray:** "No harm done!" · **Dot:** "Sixteen. Seventeen."
+
+*Hints:* F (supper; the mall coming) · H (1980s malls emptying small-town main streets) · P (Danny) · E (Charon's fare: Danny's $2 is the coin for the crossing)
 
 ---
 
@@ -382,42 +444,73 @@ First conversations, the clue each one gives, and barks. *New flags are proposed
 - "Big building." → `[elevator]`
 - "Sorry." → `[leave]`
 
-`[corn]` "Nope. Won't be. Not harvesting this year."
-`[corn2]` "Harvest means the season's over. Season ends, the year moves. I ain't ready."
-`[elevator]` "Elevator holds grain. Holds nothin' now. Good echo, though."
-`[rows]` *(talk again)* "Granddaughter named the rows. That one's 'Mister Tall.' Don't go in there." → sets `hankRows` *(new)*
+`[corn]` "Ready as it gets. Harvest at sunup. Granddaughter's drivin' the tractor."
+`[corn2]` "Gold now. Won't stay gold. Gotta get it in before it turns."
+`[elevator]` "Elevator held my daddy's grain in '31. Dust years. We waited out worse."
+`[rows]` *(talk again)* "Lucy named the rows. That one's 'Mister Tall.' After the bus driver." → sets `hankRows` *(new)*
+`[rows2]` "Bank wants the loan come spring. Harvest'll cover it. Always does."
 
-**Barks:** "Dry evening." · "Stay out of the rows, city." · "Corn don't lie." · *(to himself)* "Lucy'd laugh."
+**Leaving:** "Gotta check the tractor. Lucy'll be home any minute wantin' to see it."
+
+**Barks:** "Dry evenin'." · "Stay outta the rows, city." · "Sunup." · *(once, quietly)* "Gettin' on toward night."
+
+*Hints:* F (sunup harvest; the spring loan) · H (the 1931 dust years; the 1980s farm crisis) · P (Lucy, Walt as "Mister Tall") · E (Frost's *Nothing Gold Can Stay*) · L (the only person who says "night")
 
 ---
 
 ## Ezra Pike: the boat dock
-*Gentle, rambling, old-timer drawl. Fishing stories that turn out to be about the crash. Kind about the truth.*
+*Gentle, rambling, old-timer drawl. The kindest man in town. He saw it, and forgot.*
 
-`[start]` "Pull up a bucket, friend. Fish ain't bitin'. Somethin' else is." → sets `metEzra`
+`[start]` "Pull up a bucket, friend. Fish ain't bitin'. Somethin' else keeps tuggin'." → sets `metEzra`
 - "What are you catching?" → `[catch]`
-- "Did you see what happened here?" → `[saw]`
+- "What's the green lantern for?" → `[lantern]`
 - "I'll leave you to it." → `[leave]`
 
-`[catch]` "Lunchbox, mostly. Little shoe once. Comes up dry as a bone. Ain't that somethin'."
-`[catch2]` "Here. You keep this one. Somebody oughta." → gives a **fair ribbon** · sets `hasRibbon` *(new)*
-`[saw]` "Saw the bus come round the bend. Saw it go in. Ran for Mabel."
-`[saw2]` "And somethin' under there opened its eyes. You believe me? Most don't."
+`[catch]` "Lunchbox, mostly. Little shoe once. Comes up dry as Sunday. Ain't that somethin'."
+`[catch2]` "Kids droppin' things off the bridge again. Here, keep this one." *A fair ribbon.* → sets `hasRibbon` *(new)*
+`[lantern]` "Wave the fair bus home every year. Hold the light up so they see it 'cross the water."
+`[lantern2]` "I fished here when it was a valley, y'know. Church is right under us."
+
+`[late]` *(late game, new)* "Strangest thing. Some evenings I'm runnin' up that hill and I don't know why."
+
+**Leaving:** "Here she comes round the bend— no. Not yet. Any minute, though."
 
 **Barks:** "Bitin' tonight— this evenin'. Pardon." · "Water's real still." · "Don't lean over, friend." · "Got another one."
 
+*Hints:* F (waving the bus home) · H (Stillmere was a valley; the 1958 flooding) · L (the dry things; running up the hill) · P (the fair kids) · E (Gatsby's green light across the water)
+
 ---
 
-## Theo (heard on tapes, met at the end)
+## Theo (heard on tapes and the phone; met at the end)
 *Fast, run-on, excited, not scared enough.*
 
 `[tape1]` "Okay so this town is SO cool, the sun's stuck, I'm drawing it before it moves."
-`[tape2]` "The tall man's nice, he let me draw on his walls, he's really sad though."
-`[end]` "You came! You always come. I finished the town. Look, I drew you in it."
+`[tape2]` "The tall man's nice, he's always wet though, he let me draw on his walls."
+`[tape3]` "There's a girl on the swings nobody talks to so I talked to her. She's funny."
+`[end]` "You came! You always come. I finished the town. Look, I drew you in it. And her."
+
+*Hints:* P (the tall man; June) · L (he always comes back) · E (Omelas: the child who pays for the town's good evening)
 
 ---
 
-## Barks: some shared rules
+## Exit lines (one per parent)
+"Home soon" is said by every resident who's waiting for one of the nine. Rotate these as the closing line when the player picks the exit choice.
+
+| Who | Line |
+|---|---|
+| Hollis | "Toby'll be here any second. Where are those index cards?" |
+| Silas | "One minute out. I like to be on the platform." |
+| Pearl | "I'd better stay by it, dear. He'll call any second." |
+| Ray & Dot | "Danny's home soon. He and I are discussing two dollars." |
+| Wen | "Sam'll be home soon, starving." |
+| Deacon | "Ellie'll call in any minute. Same song. Always." |
+| Hank | "Lucy'll be home any minute wantin' to see the tractor." |
+| Ezra | "Here she comes round the bend— not yet. Any minute." |
+| Agnes | "Attendance is at eight o'clock sharp. I am never late." |
+| Brandt | "Bus'll be through any minute. Then I'm off." |
+| Mabel *(never leaves)* | "Go on, hon. I'll be right here. I'm always right here." |
+
+## Barks: shared rules
 - Each character has 4 or more barks, shown in a bubble near the NPC to nearby players only.
 - 20 to 40 seconds between barks per NPC. Never repeat the last one.
-- Barks react to story state. Examples: Mabel says "Rosie's booth..." after `mabelConfronted`, Brandt says "Lighter feels lighter" after `burnedReport`, and Silas says "...late" after `broadcastTruth`.
+- Barks react to story state. After `broadcastTruth`, residents glance at the water mid-line. After `brokeLamps`, someone says "Getting a little dim, isn't it?" and laughs it off. After `mabelConfronted`, Mabel's barks drop the "any minute now."

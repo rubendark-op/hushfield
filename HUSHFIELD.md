@@ -27,11 +27,11 @@ There are 17 characters (up from 6). Each one's voice card, wants and secrets ar
 
 | Core cast | New townsfolk |
 |---|---|
-| **Mabel Orrin**: owner of the diner; she made the deal | **Kit Moreno**: a waitress who used to be an outsider |
-| **Deacon Pruitt**: the WHSH 1170 host who edits the Listener's letters | **Mayor Hollis Reed**: sealed the crash report |
+| **Mabel Orrin**: owner of the diner, *the only one who knows*; she made the deal | **Kit Moreno**: a waitress who used to be an outsider |
+| **Deacon Pruitt**: the WHSH 1170 host who edits the Listener's letters | **Mayor Hollis Reed**: waiting for his son Toby's welcome speech |
 | **Officer Lyle Brandt**: the deputy who rerouted the bus | **Agnes Whitlow**: the teacher who knows all nine names |
-| **June**: the girl on the swings, the forgotten ninth child | **Silas Crane**: the stationmaster waiting for the 7:43 |
-| **The Lamplighter (Walt Embry)**: the bus driver | **Wen Hart**: the mechanic rebuilding the bus |
+| **June**: the ninth child; only outsiders can see her | **Silas Crane**: the stationmaster waiting for the 7:43 |
+| **The Lamplighter (Walt Embry)**: the bus driver | **Wen Hart**: the mechanic; "the steering pulls left, Monday" |
 | **Theo**: your little brother | **Pearl Abernathy**: waiting by the phone booth for her son's call |
 | | **Ray and Dot Kessler**: the general store; the till is $2 short |
 | | **Hank Dobbs**: the farmer who won't harvest |
@@ -146,6 +146,8 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 - December 13, 2026: Hushfield stays as the **frozen 7:42 PM sunset**. The true ending is **Nightfall**.
 
 - December 13, 2026: the Lamplighter unlocks after **June mentions the Elm Row lamps** (option b). Option (c) would have made the true ending impossible on a first playthrough.
+- December 13, 2026: **only Mabel knows** about the crash. Everyone else honestly believes the fair bus is about to pull in, and every parent is "any minute now". Every conversation plants hints of the future, history, other people, leaks from "after", and echoes of literature (*Our Town*, Miss Havisham, *Godot*, Lethe, Charon, Orpheus, the Pied Piper, Omelas and more).
+- December 13, 2026: **only outsiders can see June**, and she fades as the player loses memories.
 - December 13, 2026: the cast grows from 6 to 17. In Nightfall, **Agnes** reads the names (it used to be Mabel). The game is set in October 1994, and the town is stuck at Oct 14, 1983, 7:42 PM.
 
 **Open**
@@ -156,6 +158,12 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 ---
 
 ## Changelog
+
+### December 13, 2026 (story pass, Draft 3)
+- Reworked the story so Mabel is the only one who knows. The rest of the town lives one minute before the future, and parents leave conversations because "my kid's home any minute."
+- June is now only visible to outsiders, and fades as you lose memories.
+- Added a *Themes and symbols* section to the bible: five hint threads and 14 literature and myth echoes. Every scene in DIALOGUE.md lists the hints it plants.
+- Rewrote all dialogue to match: Brandt's report is now "tomorrow's paperwork", Wen polishes a "brand new" bus that you see as rusted, Kit slips about CDs, and so on.
 
 ### December 13, 2026 (story pass)
 - Paused gameplay to flesh out the story, using the LihFolk vault's narrative notes (*Writing Dialogue for Roblox Players*, *Lore Delivery Without Walls of Text*, *Genre Playbook: Horror and Story*).
