@@ -81,10 +81,12 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 ## Known issues (fix these first)
 1. **The Lamplighter is not hidden.** He's visible and talkable at the Lamp House. His unlock still needs deciding and building.
 2. **Elm Row doesn't exist on the new map,** but June and the Lamplighter talk about it (and the true ending needs you to break its lamps). Either name a street Elm Row or reword the lines. *(The Lamplight Diner, the radio station, the sheriff's office, the gazebo and the swings are on the map.)*
-3. **Mabel and Deacon stand outside, not in their buildings.** The diner is at about (-66, -41) and the radio station at about (74–100, -43 to -54).
+3. ~~**Mabel and Deacon stand outside, not in their buildings.**~~ Fixed December 15, 2026 (place v172): Mabel, Kit, Ray, Dot, Deacon, Brandt and Agnes now stand inside their buildings (see the 2026-12-15 update).
 4. **Saves don't persist in Studio playtests** because Studio API access is off (`StudioAccessToApisNotAllowed`). The game falls back to memory, so this is fine, but turn on *Game Settings → Security → Enable Studio Access to API Services* to test saving between sessions.
 5. **The marketing art shows the old night look.**
 6. **Old leftovers:** `ServerStorage.Hushfield.DialogueClient_v1` and `OldMap_Backup` can be deleted once the new map is confirmed.
+7. **Silas, Theo and the Lamplighter still stand outside.** The Depot has rooms but its door doesn't open, and the Lamp House has no finished interior. Also open: the Church front door is blocked by the tower, and the Depot platform sits about 1.2 studs above its floor.
+8. **Footsteps are still Roblox's built-in clip** (retuned per surface). Real recordings would be better; no licensed free ones were found on the Creator Store.
 
 **Fixed**
 - ~~No ending could be reached: the new Memorial had no talk prompt.~~ Fixed December 13, 2026.
@@ -107,7 +109,7 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 
 **Phase 2: A bigger, real town (weeks 2 to 4)**
 - Give each landmark a reason to walk there. Add Elm Row, the diner and the radio station to the new map.
-- Interiors for the diner, the radio booth and the sheriff's office.
+- ~~Interiors for the diner, the radio booth and the sheriff's office.~~ Done: the diner, radio station, sheriff's office, general store and school have interiors with their people inside (place v172). Depot and Lamp House still open (known issue 7).
 - Hand-placed clutter: mailboxes, fences, posters about Founders' Night and the missing kids.
 - Tune the light for each area as the sun sits on the horizon.
 
@@ -119,7 +121,7 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 **Phase 4: Fear and tension (weeks 6 to 8)**
 - The Dimmers, slow threats in the long shadows. The light is safe.
 - Scripted scares: the 7:42 clock, the radio turning on by itself, footsteps behind you, June knowing your name.
-- Sound pass: room tone and a music cue for each ending. *(Footsteps are already done.)*
+- ~~Sound pass~~ Done December 15 (place v174): all 47 sounds measured, retuned and placed in the world, with room acoustics on (see `audio/REPORT.md`). Still open: a music cue for each ending.
 
 **Phase 5: Endings and replay (weeks 8 to 9)**
 - A short cutscene for each ending (Nightfall should actually set the sun).
@@ -128,7 +130,7 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 
 **Phase 6: Co-op and polish (weeks 9 to 11)**
 - Test co-op with 2 to 4 players, and add a "a friend is talking to Mabel" indicator.
-- Settings (volume, brightness), and phone and controller support.
+- Settings (volume, brightness), and phone and controller support. *(Key hints are in, bottom right, with controller labels; not yet tested on a controller or phone.)*
 - Performance check on phones.
 
 **Phase 7: Launch (weeks 11 to 12)**
@@ -333,3 +335,30 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 - **Part budget:** 1,497 -> 899 parts in the house. Invisible beads removed, the 449-part ceiling fan and its light kit replaced by a 25-part fan, the 134-part kitchen bowl light replaced by a 5-part one, and the floating wall switch deleted.
 - **Animations:** published and wired up (see `animation/README.md`).
 - The place file itself is not in this repo; removed parts are kept in ServerStorage (`Removed_INT001`, `Rollback_INT001`) inside the place.
+
+## Update 2026-12-15 (place v174, saved, not published)
+
+**Sound audit** (full numbers, spectrograms and method in `audio/`)
+- Played all 47 sounds through Roblox's AudioAnalyzer and made a spectrogram of each, before and after. Found: themes 17+ dB louder than the town and flat in 2D; a shrill phone booth, garage chain, east chimes and swing; wind, crickets and doors nearly silent; one plastic footstep on every surface.
+- One tuning table, `ReplicatedStorage.Hushfield.SoundMix` (volume, pitch and EQ per sound), plus `SoundKit` (player -> EQ -> 3D emitter). `SoundService.AcousticSimulationEnabled` is now on, so walls muffle sound and rooms echo.
+- Music comes from visible radios: the town station (WHSH) plays from 10 spots, and the radio beside a character drifts to their theme as you walk up (`CharacterThemes`, `WorldAudio`; 7 blocky radios in `Workspace.Hushfield.Radios`). Crickets sit in grass patches, the train horn at the end of the line, and wind muffles under a roof.
+- Footsteps use all four steps of the clip with per-surface EQ; doors, the diner dialogue clicks and the living world use the same system.
+- Fixed two bugs: themes never rose while talking (`Talking` is a number, not true), and town music was stuck at 40%.
+
+**Camera, keys and people indoors**
+- Camera zoom limited to 5 to 22 studs (was 0.5 to 128).
+- New `KeyHints` (bottom right, same hand as the quest list): E talk/open, J journal, L next goal, Shift run, C lie down, Space jump/get up. Reads rebinds from `HushStance`, switches to controller labels, hides on touch, in dialogue, the journal and endings.
+- Moved inside their buildings: Mabel (behind the diner counter), Kit (diner floor), Ray and Dot (behind the store counter), Deacon (radio desk), Brandt (sheriff's desk), Agnes (front of the classroom). Walk routes and talk prompts checked for each. Quest arrows, the diner ending shots, Mabel's and Agnes's radios and the chalk sound moved with them. Agnes uses `HushIdle` indoors instead of shading her eyes.
+
+**Fixes from play-testing**
+- Bark "Everything all right out here?" now says "in here".
+- Diner: clock hands removed, Mabel's radio moved clear of the napkins, booth backs turned against the wall with deeper leather seats.
+- All 32 HushDoors had thin gaps around the leaf that let light and the interior show through. Added `GapFill` strips (leaf colour, non-colliding, outside the swinging part) beside, above and below each leaf. Ray test through every doorway now finds no gaps.
+- Bus shelter: the white-stroke tally plank on the ground is gone. `StoryProps.TallyMarks.Plank` is kept as the invisible anchor for the "Tally marks, cut into the bench" clue, moved onto the bench's marks board.
+
+**Caveats**
+- The `GapFill` strips, indoor positions, booth, clock and radio edits are saved in the place, not in the `HushDoors` or `HushWorkplaces` generators. Rebuilding with those generators would undo them; fold them in before any rebuild.
+- The new sound and key scripts live in the place only (this repo still has no place file or Studio scripts).
+- Not tested: opening doors after the gap strips, controller and phone layouts, the diner ending shots, the tally clue prompt, and the booth ring, far bell and train horn in play.
+- Rollback: `ServerStorage.Backup_preSoundAudit` (sounds) and `ServerStorage.Backup_preMoveIndoors` (positions, bark, tally prop); or place version 168 for everything from tonight.
+- Next smallest steps: give Silas the Depot door and finish the Lamp House interior, a theme for the characters without one (Kit, Pearl, Brandt, Deacon, Silas, Ezra, June, Lamplighter), and the Phase 1 full playthrough.
