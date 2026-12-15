@@ -47,6 +47,9 @@ for pb in ia.pose.bones:
     for c in pb.constraints:
         c.mute = True
     pb.rotation_mode = 'QUATERNION'
+# The rig ships with rotation inheritance off; Roblox limbs and head DO turn with the torso.
+for b in ia.data.bones:
+    b.use_inherit_rotation = True
 pa.hide_render = True
 pa.hide_viewport = True
 for o in bpy.data.objects:

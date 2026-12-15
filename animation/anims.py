@@ -303,7 +303,244 @@ def swing():
     return {"name": "HushSwingSit", "loop": True, "priority": "Idle", "frames": frames}
 
 
-ALL = [walk, idle, wait, talk, shade, wring, crossed, fidget, swing]
+# ================================================================ IDLE VARIANTS (2026-12-14)
+# Extra standing idles so a character doesn't loop one motion forever. NpcIdle plays a
+# character's main idle and now and then swaps in one of these, then goes back.
+# Style from the reference reel: each one is a little moment with a beat (a look, a laugh,
+# a yawn), clear holds, snappy hits, and the body settling after.
+
+
+def planted(frames):
+    """Keep the feet under the body: counter the torso's lean/turn at the hips and shift the
+    torso so the hip line stays over the feet. Call after all layers are added."""
+    for p in frames:
+        rx, ry, rz = p["Root"]
+        for h in ("RightHip", "LeftHip"):
+            p[h] = [p[h][0] - rx, p[h][1] - ry, p[h][2] - rz]
+        a = math.radians(rx)
+        p["RootPos"] = [p["RootPos"][0], p["RootPos"][1] + (math.cos(a) - 1), p["RootPos"][2] + math.sin(a)]
+    return frames
+
+
+def breath(n, per_loop=2, amt=1.0):
+    def layer(i):
+        b = math.sin(2 * math.pi * i / n * per_loop)
+        return {"RootPos": [0, 0.025 * amt * b, 0], "Root": [0.6 * amt * b, 0, 0], "Neck": [-0.5 * amt * b, 0, 0],
+                "RightShoulder": [0.5 * amt * b, 0, 0.8 * amt * b], "LeftShoulder": [0.5 * amt * b, 0, -0.8 * amt * b]}
+    return layer
+
+
+def window(i, a, b, fade=6):
+    """0..1 envelope that is 1 between frames a and b, with short fades."""
+    if i < a - fade or i > b + fade:
+        return 0.0
+    if i < a:
+        return (i - (a - fade)) / fade
+    if i > b:
+        return 1 - (i - b) / fade
+    return 1.0
+
+
+# ---------------------------------------------------------------- LOOK AROUND (slow scan, rubs the back of the neck)
+def look_around():
+    n = 240  # 8 s
+    rub = {"RightShoulder": (172, 0, -26), "Neck": (-14, -4, -3), "Root": (-2, 0, 0)}
+    keys = [
+        (0,   {}, "inout"),
+        (20,  {}, "hold"),
+        (44,  {"Neck": (-2, 36, 3), "Root": (0, 5, 0)}, "inout"),          # slow look left
+        (84,  {"Neck": (-1, 38, 3), "Root": (0, 5, 0)}, "inout"),
+        (118, {"Neck": (1, -40, -3), "Root": (0, -6, 0)}, "inout"),        # pans all the way right
+        (150, {"Neck": (2, -42, -3), "Root": (0, -6, 0)}, "inout"),
+        (160, {"Neck": (-6, -6, 0)}, "snap"),                               # back to centre
+        (176, rub, "back"),                                                 # rubs the back of the neck
+        (206, {**rub, "Neck": (-16, 3, 2)}, "inout"),
+        (222, {"Neck": (-3, 0, 0)}, "inout"),
+        (240, {}, "inout"),
+    ]
+    frames = keyed(n, keys)
+
+    def rubbing(i):
+        w = window(i, 180, 204)
+        r = math.sin(i * 0.9)
+        return {"RightShoulder": [4 * r * w, 3 * r * w, 0]}
+    frames = add(add(frames, breath(n, 3)), rubbing)
+    return {"name": "HushLookAround", "loop": True, "priority": "Idle", "frames": planted(frames)}
+
+
+# ---------------------------------------------------------------- STRETCH (arms up, out, a neck roll)
+def stretch():
+    n = 270  # 9 s
+    up = {"RightShoulder": (176, 0, 10), "LeftShoulder": (176, 0, -10), "Neck": (14, 0, 0), "Root": (5, 0, 0),
+          "RootPos": (0, 0.06, 0)}
+    out = {"RightShoulder": (8, 0, 92), "LeftShoulder": (8, 0, -92), "Neck": (6, 0, 0), "Root": (3, 0, 0)}
+    keys = [
+        (0,   {}, "inout"),
+        (24,  {"Neck": (-4, 0, 0), "Root": (-2, 0, 0)}, "inout"),           # gathers
+        (46,  up, "back"),                                                  # reach up
+        (92,  {**up, "RightShoulder": (179, 0, 13), "LeftShoulder": (179, 0, -13), "Neck": (16, 0, 0)}, "inout"),
+        (114, out, "inout"),                                                # arms out wide
+        (146, {**out, "RightShoulder": (4, 0, 95), "LeftShoulder": (4, 0, -95)}, "inout"),
+        (168, {"Neck": (-12, 0, 0)}, "inout"),                              # drop, head down
+        (184, {"Neck": (-8, 0, 18)}, "inout"),                              # neck roll right...
+        (200, {"Neck": (6, 0, 0)}, "inout"),                                # ...back...
+        (216, {"Neck": (-8, 0, -18)}, "inout"),                             # ...left
+        (232, {"Neck": (-2, 0, 0)}, "inout"),
+        (270, {}, "inout"),
+    ]
+    frames = add(keyed(n, keys), breath(n, 3))
+    return {"name": "HushStretch", "loop": True, "priority": "Idle", "frames": planted(frames)}
+
+
+# ---------------------------------------------------------------- HANDS ON HIPS (impatient foot tap)
+def hips_tap():
+    n = 210  # 7 s
+    base = {"RightShoulder": (-14, -10, 34), "LeftShoulder": (-14, 10, -34), "Root": (1, 0, -2), "Neck": (-2, 0, 0)}
+    keys = [
+        (0,   base, "inout"),
+        (30,  {**base, "Neck": (-1, -22, -5)}, "snap"),                     # looks off, unimpressed
+        (110, {**base, "Neck": (-2, -24, -6)}, "inout"),
+        (122, {**base, "Neck": (-6, 4, 4)}, "snap"),                        # huffs, looks back
+        (128, {**base, "Neck": (-9, 4, 4), "RootPos": (0, -0.03, 0)}, "inout"),
+        (140, {**base, "Neck": (-3, 2, 2)}, "inout"),
+        (210, base, "inout"),
+    ]
+    frames = keyed(n, keys)
+
+    def tap(i):
+        w = window(i, 40, 104, 4)
+        t = (i % 14) / 14.0
+        lift = 9 * math.sin(math.pi * min(1.0, t * 2.2)) * w   # quick toe-lift, longer rest
+        return {"RightHip": [lift, 0, 0]}
+    frames = add(add(frames, breath(n, 3)), tap)
+    return {"name": "HushHipsTap", "loop": True, "priority": "Idle", "frames": planted(frames)}
+
+
+# ---------------------------------------------------------------- YAWN (hand to the mouth, head shake)
+def yawn():
+    n = 240  # 8 s
+    mouth = {"RightShoulder": (132, 0, -34), "Neck": (16, 2, 0), "Root": (5, 0, 0), "RootPos": (0, 0.04, 0)}
+    keys = [
+        (0,   {}, "inout"),
+        (20,  {"Neck": (-3, 0, 0)}, "inout"),
+        (40,  {"Neck": (14, 0, 0), "Root": (4, 0, 0)}, "inout"),           # the yawn starts in the head
+        (50,  mouth, "back"),                                              # hand comes up to cover it
+        (92,  {**mouth, "Neck": (19, 3, 2), "Root": (6, 0, 0)}, "inout"),
+        (106, {"Neck": (-8, 0, 0)}, "inout"),                              # hand drops
+        (112, {"Neck": (-8, 12, 0)}, "inout"),                             # little head shake
+        (118, {"Neck": (-8, -12, 0)}, "inout"),
+        (124, {"Neck": (-7, 6, 0)}, "inout"),
+        (132, {"Neck": (-5, 0, 0)}, "inout"),
+        (240, {}, "inout"),
+    ]
+    frames = add(keyed(n, keys), breath(n, 2))
+    return {"name": "HushYawn", "loop": True, "priority": "Idle", "frames": planted(frames)}
+
+
+# ---------------------------------------------------------------- SCRATCH HEAD (puzzled)
+def scratch_head():
+    n = 210  # 7 s
+    scratch = {"RightShoulder": (168, 0, -30), "Neck": (-4, -6, -12), "Root": (0, 0, -2)}
+    keys = [
+        (0,   {}, "inout"),
+        (24,  {"Neck": (-3, -8, -12)}, "inout"),                           # head tilts: huh
+        (36,  scratch, "back"),                                            # hand up to the head
+        (96,  {**scratch, "Neck": (-6, -4, -14)}, "inout"),
+        (110, {"Neck": (-2, 10, 8)}, "inout"),                             # drop, tilt the other way
+        (150, {"Neck": (-3, 12, 9)}, "inout"),
+        (166, {"Neck": (-3, 0, 0)}, "inout"),
+        (210, {}, "inout"),
+    ]
+    frames = keyed(n, keys)
+
+    def scratching(i):
+        w = window(i, 42, 92)
+        s = math.sin(i * 1.6)
+        return {"RightShoulder": [3.5 * s * w, 0, 2 * s * w], "Neck": [0, 0, 1.0 * s * w]}
+    frames = add(add(frames, breath(n, 2)), scratching)
+    return {"name": "HushScratchHead", "loop": True, "priority": "Idle", "frames": planted(frames)}
+
+
+# ---------------------------------------------------------------- SKY GLANCE (the sun hasn't moved; rubs the hands, lets it go)
+def sky_glance():
+    n = 240  # 8 s
+    hands = {"RightShoulder": (34, 26, -4), "LeftShoulder": (34, -26, 4)}
+    keys = [
+        (0,   {}, "inout"),
+        (30,  {"Neck": (28, 6, 0), "Root": (3, 0, 0)}, "inout"),           # slowly looks up at the sky
+        (86,  {"Neck": (30, 8, 2), "Root": (3, 0, 0)}, "inout"),
+        (96,  {"Neck": (31, -14, -2), "Root": (3, -3, 0)}, "snap"),        # checks another patch of it
+        (134, {"Neck": (32, -15, -2), "Root": (3, -3, 0)}, "inout"),
+        (146, {"Neck": (-14, 0, 0), "Root": (-2, 0, 0)}, "snap"),          # looks down: not thinking about it
+        (160, {**hands, "Neck": (-12, 0, 0), "Root": (-2, 0, 0)}, "inout"),
+        (206, {**hands, "Neck": (-10, 3, 0), "Root": (-2, 0, 0)}, "inout"),
+        (226, {"Neck": (-3, 0, 0)}, "inout"),
+        (240, {}, "inout"),
+    ]
+    frames = keyed(n, keys)
+
+    def rub(i):
+        w = window(i, 162, 204)
+        r = math.sin(i * 1.1)
+        return {"RightShoulder": [2.5 * r * w, 3 * r * w, 0], "LeftShoulder": [-2.5 * r * w, -3 * r * w, 0]}
+    frames = add(add(frames, breath(n, 2)), rub)
+    return {"name": "HushSkyGlance", "loop": True, "priority": "Idle", "frames": planted(frames)}
+
+
+# ---------------------------------------------------------------- HUG SELF (cold, hunched, a look over the shoulder)
+def hug_self():
+    n = 240  # 8 s
+    base = {"RightShoulder": (74, 58, -2), "LeftShoulder": (72, -58, 2), "Neck": (-12, 0, 0), "Root": (-5, 0, 0)}
+    keys = [
+        (0,   base, "inout"),
+        (64,  {**base, "Neck": (-13, 4, 1)}, "inout"),
+        (74,  {**base, "Neck": (-4, 62, 5), "Root": (-4, 12, 0)}, "snap"),   # what was that? over the shoulder
+        (122, {**base, "Neck": (-3, 64, 5), "Root": (-4, 12, 0)}, "inout"),
+        (132, {**base, "Neck": (-15, -2, 0)}, "snap"),                        # back, quicker than it went
+        (240, base, "inout"),
+    ]
+    frames = keyed(n, keys)
+
+    def shiver(i):
+        t = 2 * math.pi * i / n
+        s = math.sin(i * 2.3) * (0.5 + 0.5 * window(i, 150, 200, 20))
+        b = math.sin(t * 3)
+        return {"RightShoulder": [1.8 * s, 0, 0], "LeftShoulder": [-1.8 * s, 0, 0], "Neck": [0, 0, 0.6 * s],
+                "RootPos": [0, 0.02 * b, 0], "Root": [0.5 * b, 0, 0]}
+    frames = add(frames, shiver)
+    return {"name": "HushHugSelf", "loop": True, "priority": "Idle", "frames": planted(frames)}
+
+
+# ---------------------------------------------------------------- LAUGH (doubles over, wipes an eye)
+def laugh():
+    n = 180  # 6 s
+    belly = {"RightShoulder": (38, 42, -4)}
+    keys = [
+        (0,   {}, "inout"),
+        (10,  {**belly, "Neck": (12, 0, 0), "Root": (3, 0, 0)}, "snap"),               # head back: ha!
+        (40,  {**belly, "Neck": (10, 4, 2), "Root": (2, 0, 0)}, "inout"),
+        (52,  {**belly, "LeftShoulder": (34, 0, -8), "Neck": (-18, 0, 0), "Root": (-20, 0, 0)}, "snap"),  # doubles over
+        (92,  {**belly, "LeftShoulder": (36, 0, -8), "Neck": (-16, -4, 0), "Root": (-19, 0, 0)}, "inout"),
+        (104, {**belly, "Neck": (8, 0, 0), "Root": (0, 0, 0)}, "inout"),                 # comes back up
+        (118, {"RightShoulder": (150, 0, -40), "Neck": (-4, 4, 2)}, "back"),             # wipes an eye
+        (138, {"RightShoulder": (148, 0, -38), "Neck": (-5, 4, 2)}, "inout"),
+        (150, {"Neck": (-3, 0, 0)}, "inout"),
+        (180, {}, "inout"),
+    ]
+    frames = keyed(n, keys)
+
+    def shake(i):
+        w = window(i, 12, 98, 8)
+        s = math.sin(i * 1.5)
+        return {"Root": [2.6 * s * w, 0, 0], "Neck": [2.0 * s * w, 0, 0], "RootPos": [0, 0.03 * s * w, 0],
+                "LeftShoulder": [1.5 * s * w, 0, 0]}
+    frames = add(frames, shake)
+    return {"name": "HushLaugh", "loop": True, "priority": "Idle", "frames": planted(frames)}
+
+
+VARIANTS = [look_around, stretch, hips_tap, yawn, scratch_head, sky_glance, hug_self, laugh]
+
+ALL = [walk, idle, wait, talk, shade, wring, crossed, fidget, swing] + VARIANTS
 
 
 if __name__ == "__main__":

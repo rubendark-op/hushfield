@@ -24,6 +24,19 @@ The animations are written once as R6 joint rotations, keyed onto the community 
 | HushFidget | 6 s loop | Theo: rocking, looking around, kicking the dirt |
 | HushSwingSit | 4 s loop | June, on the park swing |
 
+**Idle variants** (played once every 14–32 s by `NpcIdle`, then back to the main idle; who does which is `VARIANTS_FOR` in `studio_scripts/NpcIdle.server.lua`):
+
+| Name | Length | What it is |
+|---|---|---|
+| HushLookAround | 8 s | Slow scan both ways, rubs the back of the neck |
+| HushStretch | 9 s | Arms up, arms wide, neck roll |
+| HushHipsTap | 7 s | Hands on hips, impatient foot tap |
+| HushYawn | 8 s | Hand to the mouth, head shake |
+| HushScratchHead | 7 s | Puzzled head scratch |
+| HushSkyGlance | 8 s | Looks up at the stuck sun, looks away, rubs hands |
+| HushHugSelf | 8 s | Hunched, shivering, a look over the shoulder |
+| HushLaugh | 6 s | Doubles over laughing, wipes an eye |
+
 Style notes from the reference reels: pose-to-pose with holds, snappy eases, the head does the acting, arms trail the legs, and a relaxed walk with a small arm swing.
 
 ## Rebuild
@@ -56,5 +69,13 @@ Published 2026-12-14 as Animation assets (Open Cloud upload of the files from `p
 | HushArmsCrossed | 84111635377165 |
 | HushFidget | 94063547764787 |
 | HushSwingSit | 98847450903867 |
+| HushLookAround | 121358060166924 |
+| HushStretch | 140012237059241 |
+| HushHipsTap | 83628522685009 |
+| HushYawn | 137890990151034 |
+| HushScratchHead | 90003481824984 |
+| HushSkyGlance | 123548661829503 |
+| HushHugSelf | 74137154654828 |
+| HushLaugh | 112325698349244 |
 
 All nine were checked in an R6 playtest (length, loop and priority match). To republish after editing: `python publish_rbxmx.py`, upload each file in `out/` as an Animation, and update `AnimIds`. `out/` is not committed.

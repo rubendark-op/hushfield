@@ -39,7 +39,13 @@ def keyframe(t,fr):
     torso=pose("Torso",transform("Root",fr["Root"],fr["RootPos"]),1,kids)
     hrp=pose("HumanoidRootPart",ident,0,torso)
     return '<Item class="Keyframe"><Properties><string name="Name">Keyframe</string><float name="Time">%.9g</float></Properties>%s</Item>'%(t,hrp)
+ONLY=sys.argv[1].split(",") if len(sys.argv)>1 else None
+# idle variants (2026-12-14): one key every 3 frames (10 per second) keeps the snappy hits
+for _n in ("HushLookAround","HushStretch","HushHipsTap","HushYawn","HushScratchHead","HushSkyGlance","HushHugSelf","HushLaugh"):
+    if os.path.exists(os.path.join(HERE,"export","%s.json"%_n)):
+        KC[_n]=len(json.load(open(os.path.join(HERE,"export","%s.json"%_n)))["frames"])//3+1
 for name,n in KC.items():
+    if ONLY and name not in ONLY: continue
     d=json.load(open(os.path.join(HERE,"export","%s.json"%name))); F=d["frames"]; L=len(F)
     assert L%(n-1)==0 or (L)%(n-1)==0,(name,L,n)
     step=L//(n-1) if d["loop"] else None
