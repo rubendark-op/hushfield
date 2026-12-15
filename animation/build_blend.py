@@ -72,7 +72,7 @@ def basis_for(joint, rot_r, pos_r):
 def apply_pose(pose):
     for j, bn in BONE.items():
         rot_r = roblox_rot(*pose[j])
-        pos = pose["RootPos"] if j == "Root" else (0, 0, 0)
+        pos = pose["RootPos"] if j == "Root" else pose.get(j + "Pos", (0, 0, 0))
         B = basis_for(j, rot_r, pos)
         pb = ia.pose.bones[bn]
         loc, q, _ = B.decompose()
@@ -88,7 +88,7 @@ if ia.animation_data is None:
     ia.animation_data_create()
 
 built = []
-for fn in anims.ALL:
+for fn in (anims.ALL + anims.EXTRA if ONLY else anims.ALL):
     a = fn()
     if ONLY and a["name"] not in ONLY:
         continue
@@ -107,6 +107,8 @@ for fn in anims.ALL:
             q = roblox_rot(*pose[j]).to_quaternion()
             fr[j] = [round(q.w, 6), round(q.x, 6), round(q.y, 6), round(q.z, 6)]
         fr["RootPos"] = [round(v, 5) for v in pose["RootPos"]]
+        for k in anims.POS_KEYS:
+            fr[k] = [round(v, 5) for v in pose[k]]
         export["frames"].append(fr)
     with open(os.path.join(OUT, "export", a["name"] + ".json"), "w") as f:
         json.dump(export, f)
@@ -115,6 +117,9 @@ for fn in anims.ALL:
 
 
 # ---------------------------------------------------------------- preview stage
+VIEW = {"front": (0, 12, 3.6), "side": (12, 0, 3.2), "back": (7.5, -9.5, 5.2)}.get(os.environ.get("VIEW"), (7.5, 9.5, 4.6))
+
+
 def stage():
     if bpy.data.objects.get("PreviewCam"):
         return
@@ -137,7 +142,7 @@ def stage():
     cam = bpy.data.cameras.new("PreviewCam")
     cam.lens = 50
     co = bpy.data.objects.new("PreviewCam", cam)
-    co.location = (7.5, 9.5, 4.6)
+    co.location = VIEW
     scene.collection.objects.link(co)
     tgt = bpy.data.objects.new("PreviewTarget", None)
     tgt.location = (0, 0, 2.6)
@@ -157,6 +162,7 @@ def stage():
 
 
 stage()
+bpy.data.objects["PreviewCam"].location = VIEW
 
 if RENDER:
     try:
@@ -167,8 +173,22 @@ if RENDER:
     scene.render.resolution_y = 480
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = 'PNG'
+    ladder = []
+    for x in (-1.25, 1.25):
+        ladder.append(((x, 1.5, 4.5), (0.12, 0.12, 5)))
+    for k in range(12):
+        ladder.append(((0, 1.5, 0.4 + k * 0.8), (1.25, 0.1, 0.1)))
+    props = []
+    for loc, sc in ladder:
+        bpy.ops.mesh.primitive_cube_add(size=2, location=loc)
+        bpy.context.active_object.scale = sc
+        props.append(bpy.context.active_object)
     for name, n in built:
         ia.animation_data.action = bpy.data.actions[name]
+        for o in props:
+            o.hide_render = name != "HushClimb"
+        bpy.data.objects["PreviewGround"].hide_render = name.startswith("HushSwim")
+        scene.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.12, 0.35, 0.5, 1) if name.startswith("HushSwim") else (0.9, 0.45, 0.2, 1)
         d = os.path.join(OUT, "renders", name)
         os.makedirs(d, exist_ok=True)
         step = 1 if n <= 40 else 2
@@ -177,6 +197,10 @@ if RENDER:
             scene.render.filepath = os.path.join(d, "f%04d.png" % i)
             bpy.ops.render.render(write_still=True)
         print("RENDERED", name)
+
+if RENDER:
+    for o in props:
+        bpy.data.objects.remove(o)
 
 # leave the walk active, frame range on it
 walk = bpy.data.actions.get("HushWalk")

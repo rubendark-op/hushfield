@@ -24,6 +24,16 @@ The animations are written once as R6 joint rotations, keyed onto the community 
 | HushFidget | 6 s loop | Theo: rocking, looking around, kicking the dirt |
 | HushSwingSit | 4 s loop | June, on the park swing |
 
+**Movement set** (2026-12-14, previews only: not published or wired into the game yet). Limbs may leave their hinges while moving (`<Joint>Pos` offsets); the head never does, and idles stand fully hinged. `plant()` in `anims.py` pins hands and feet to the ground or ladder.
+
+| Name | Length | What it is |
+|---|---|---|
+| HushWalk (new version) | 0.93 s loop | Arms set low, legs set forward, body twist and weight shift |
+| HushRun | 0.67 s loop | Deeper lean, bigger arm drive, trailing leg tucks up |
+| HushCrawlIdle / HushCrawl | 4 s / 1.2 s loops | Prone, head up; opposite arm and leg pull together |
+| HushClimb | 0.93 s loop | Hand over hand on a ladder or truss |
+| HushSwimIdle / HushSwim | 3 s / 1.4 s loops | Treading water / front crawl with body roll and kicks |
+
 **Idle variants** (played once every 14–32 s by `NpcIdle`, then back to the main idle; who does which is `VARIANTS_FOR` in `studio_scripts/NpcIdle.server.lua`):
 
 | Name | Length | What it is |

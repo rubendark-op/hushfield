@@ -20,6 +20,9 @@ import math
 
 FPS = 30
 JOINTS = ["Root", "Neck", "RightShoulder", "LeftShoulder", "RightHip", "LeftHip"]
+# Detached-limb style: every non-root joint can also carry an offset (studs, in Torso axes).
+# A Roblox KeyframeSequence Pose is a full CFrame, so the part can sit off its hinge.
+POS_KEYS = ["NeckPos", "RightShoulderPos", "LeftShoulderPos", "RightHipPos", "LeftHipPos"]
 
 
 # ---------------------------------------------------------------- easing
@@ -46,6 +49,8 @@ def ease(name, t):
 def blank():
     p = {j: [0.0, 0.0, 0.0] for j in JOINTS}
     p["RootPos"] = [0.0, 0.0, 0.0]
+    for k in POS_KEYS:
+        p[k] = [0.0, 0.0, 0.0]
     return p
 
 
@@ -82,8 +87,8 @@ def add(frames, layer):
     return frames
 
 
-# ---------------------------------------------------------------- WALK
-def walk():
+# ---------------------------------------------------------------- WALK, step 1: leg and arm swing
+def _walk_base():
     n = 28  # 0.93 s per full cycle (two steps)
     frames = []
     for i in range(n):
@@ -104,7 +109,7 @@ def walk():
         # head stays steady: counters the twist, a slow nod a beat late, eyes slightly down
         p["Neck"] = [-3 + 1.4 * math.cos(2 * f - 0.6), 3.4 * math.sin(f - 0.25), -1.2 * math.sin(f - 0.5)]
         frames.append(p)
-    return {"name": "HushWalk", "loop": True, "priority": "Movement", "frames": frames}
+    return {"name": "_HushWalkBase", "loop": True, "priority": "Movement", "frames": frames}
 
 
 # ---------------------------------------------------------------- IDLE (breathing + weight shift + a glance)
@@ -538,9 +543,283 @@ def laugh():
     return {"name": "HushLaugh", "loop": True, "priority": "Idle", "frames": planted(frames)}
 
 
+# ---------------------------------------------------------------- WALK V3: the original walk, restyled
+def _walk_limbs():
+    """HushWalk's own leg and arm swing, with the arms set lower than the torso top, the legs set
+    forward of it, and far less bounce and sway. Offsets exist only here (moving); idles stay
+    fully hinged, and the head never leaves the neck."""
+    frames = _walk_base()["frames"]
+    n = len(frames)
+    for i, p in enumerate(frames):
+        f = 2 * math.pi * i / n
+        p["RootPos"] = [0, 0.025 * math.cos(2 * f), 0]       # was 0.07
+        p["Root"] = [-3, -1.5 * math.sin(f), 0]              # was 4 deg twist + 1.6 deg roll
+        p["Neck"] = [1, 1.5 * math.sin(f), 0]                # cancels the twist: head looks ahead
+        p["RightShoulder"][2], p["LeftShoulder"][2] = 7, -7  # hands a little away from the hips
+        p["RightShoulderPos"] = [0.04, -0.32, 0]              # shoulders sit below the torso top
+        p["LeftShoulderPos"] = [-0.04, -0.32, 0]
+        p["RightHipPos"] = [0, 0, -0.25]                     # legs step out in front of the torso
+        p["LeftHipPos"] = [0, 0, -0.25]
+    return {"name": "_HushWalkLimbs", "loop": True, "priority": "Movement", "frames": frames}
+
+
+# ---------------------------------------------------------------- WALK V4: V3 plus whole-body motion
+def walk():
+    """The limbs above, with the body joining in. f = 90 deg is the right foot's contact; cos f > 0 means
+    the right leg is swinging and the weight is on the left foot."""
+    frames = _walk_limbs()["frames"]
+    n = len(frames)
+    for i, p in enumerate(frames):
+        f = 2 * math.pi * i / n
+        s, c = math.sin(f), math.cos(f)
+        twist = -6.5 * math.sin(f - 0.15)                    # shoulders turn against the stride
+        roll = 1.5 * c                                       # leans onto the standing foot
+        pitch = -4 - 1.6 * math.cos(2 * f - 2.6)             # dips into each step, then recovers
+        p["Root"] = [pitch, twist, roll]
+        p["RootPos"] = [-0.06 * c, 0.04 * math.cos(2 * f - 0.25), 0]
+        # legs undo most of the torso's turn and lean, so the feet still travel straight
+        for j in ("RightHip", "LeftHip"):
+            p[j] = [p[j][0], -0.8 * twist, -0.8 * roll]
+        # head keeps looking ahead, a beat late, with a small nod per step
+        p["Neck"] = [2.5 + 1.8 * math.cos(2 * f - 3.4), 5.2 * math.sin(f - 0.45), -1.1 * math.cos(f - 0.35)]
+        # arms: cross slightly in front on the way forward, open on the way back; shoulders roll and settle late
+        for j, sd in (("RightShoulder", 1), ("LeftShoulder", -1)):
+            a = (p[j][0] - 2) / 24                           # -1 back .. 1 forward
+            p[j] = [p[j][0], 5 * sd * max(0.0, a), sd * (7 - 3.5 * a)]
+            x, y, z = p[j + "Pos"]
+            p[j + "Pos"] = [x, y + 0.045 * math.cos(2 * f - 1.1), z - 0.07 * a]
+    return {"name": "HushWalk", "loop": True, "priority": "Movement", "frames": frames}
+
+
+# ---------------------------------------------------------------- planted limbs (crawl, climb, swim)
+# World space here = Roblox axes with the ground at y = 0 and the character facing -Z.
+PIVOT = {"Neck": (0, 1, 0), "RightShoulder": (1, .5, 0), "LeftShoulder": (-1, .5, 0), "RightHip": (1, -1, 0), "LeftHip": (-1, -1, 0)}
+CENTER = {"Neck": (0, .5, 0), "RightShoulder": (.5, -.5, 0), "LeftShoulder": (-.5, -.5, 0), "RightHip": (-.5, -1, 0), "LeftHip": (.5, -1, 0)}
+
+
+def _rot(rx, ry, rz):
+    """RotY * RotX * RotZ (degrees) as rows; same order as build_blend.roblox_rot."""
+    x, y, z = map(math.radians, (rx, ry, rz))
+    cx, sx, cy, sy, cz, sz = math.cos(x), math.sin(x), math.cos(y), math.sin(y), math.cos(z), math.sin(z)
+    return [[cy * cz + sy * sx * sz, -cy * sz + sy * sx * cz, sy * cx],
+            [cx * sz, cx * cz, -sx],
+            [-sy * cz + cy * sx * sz, sy * sz + cy * sx * cz, cy * cx]]
+
+
+def _mv(m, v):
+    return [sum(m[i][k] * v[k] for k in range(3)) for i in range(3)]
+
+
+def _tr(m):
+    return [[m[j][i] for j in range(3)] for i in range(3)]
+
+
+def _mm(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+
+
+def _euler(m):
+    return [math.degrees(math.asin(max(-1, min(1, -m[1][2])))), math.degrees(math.atan2(m[0][2], m[2][2])),
+            math.degrees(math.atan2(m[1][0], m[1][1]))]
+
+
+def torso(p):
+    return _rot(*p["Root"]), [p["RootPos"][0], 3 + p["RootPos"][1], p["RootPos"][2]]
+
+
+def socket(p, x, y, z=0.0):
+    """a point on the torso (torso axes, studs from its centre) in world space"""
+    R, t = torso(p)
+    return [a + b for a, b in zip(t, _mv(R, (x, y, z)))]
+
+
+def plant(p, joint, start, end):
+    """Aim a limb from start towards end and put its tip exactly ON end. If the points are closer or
+    further than the limb's 2 studs, the top slides off the hinge: that is the detached look."""
+    d = [b - a for a, b in zip(start, end)]
+    L = math.sqrt(sum(v * v for v in d))
+    d = [v / L for v in d]
+    Rw = _rot(math.degrees(math.atan2(-d[2], -d[1])), 0, math.degrees(math.asin(d[0])))
+    R, t = torso(p)
+    Rl = _mm(_tr(R), Rw)
+    c = _mv(_tr(R), [e - v - q for e, v, q in zip(end, d, t)])
+    p[joint] = _euler(Rl)
+    p[joint + "Pos"] = [a - b - o for a, b, o in zip(c, PIVOT[joint], _mv(Rl, CENTER[joint]))]
+
+
+def lowest(p):
+    """lowest point of each part, world height (0 = ground)"""
+    R, t = torso(p)
+    out = {"Torso": min(t[1] + _mv(R, (a, b, c))[1] for a in (-1, 1) for b in (-1, 1) for c in (-.5, .5))}
+    for j in PIVOT:
+        Rl = _rot(*p[j])
+        hs = (.5, .5, .5) if j == "Neck" else (.5, 1, .5)
+        ys = []
+        for a in (-1, 1):
+            for b in (-1, 1):
+                for c in (-1, 1):
+                    v = _mv(Rl, [o + k * h for o, k, h in zip(CENTER[j], (a, b, c), hs)])
+                    v = [q + w + e for q, w, e in zip(PIVOT[j], p[j + "Pos"], v)]
+                    ys.append(t[1] + _mv(R, v)[1])
+        out[j] = min(ys)
+    return out
+
+
+def stride(t, plant_part=0.6):
+    """phase 0..1 -> (travel 1 front .. 0 back, lift 0..1). Planted = steady travel back; then a quick eased return."""
+    t %= 1
+    if t < plant_part:
+        return 1 - t / plant_part, 0.0
+    u = (t - plant_part) / (1 - plant_part)
+    return u * u * (3 - 2 * u), math.sin(math.pi * u)
+
+
+SIDES = (("Right", 1, 0.0), ("Left", -1, 0.5))
+
+
+# ---------------------------------------------------------------- RUN
+def run():
+    n = 20  # 0.67 s per two steps
+    frames = []
+    for i in range(n):
+        f = 2 * math.pi * i / n
+        s, c = math.sin(f), math.cos(f)
+        p = blank()
+        twist, roll = -11 * math.sin(f - 0.15), 2.2 * c
+        p["Root"] = [-13 - 2.5 * math.cos(2 * f - 2.6), twist, roll]
+        p["RootPos"] = [-0.06 * c, 0.0 + 0.11 * math.cos(2 * f - 0.2), 0]
+        p["Neck"] = [10 + 2.5 * math.cos(2 * f - 3.4), 9 * math.sin(f - 0.4), -1.6 * math.cos(f - 0.35)]
+        for side, sd, _ in SIDES:
+            g = math.copysign(abs(s) ** 0.8, s) * sd
+            lift = max(0.0, c * sd)                          # the leg coming forward tucks up
+            p[side + "Hip"] = [8 + 50 * g, -0.8 * twist, -0.8 * roll]
+            p[side + "HipPos"] = [0, 0.32 * lift, -0.28]
+            l = -math.sin(f - 0.4) * sd
+            a = math.copysign(abs(l) ** 0.85, l)
+            p[side + "Shoulder"] = [10 + 52 * a, 14 * sd * max(0.0, a), sd * (9 - 5 * a)]
+            p[side + "ShoulderPos"] = [0.04 * sd, -0.3 + 0.07 * math.cos(2 * f - 1.1), -0.14 * a]
+        frames.append(p)
+    return {"name": "HushRun", "loop": True, "priority": "Movement", "frames": frames}
+
+
+# ---------------------------------------------------------------- CRAWL (prone)
+def _prone(p, pitch=-74, yaw=0.0, roll=0.0, x=0.0, y=0.0):
+    p["Root"] = [pitch, yaw, roll]
+    p["RootPos"] = [x, -2.16 + y, 0]
+    p["Neck"] = [66, -yaw * 0.8, 0]
+
+
+def crawl_idle():
+    n = 120
+    frames = []
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        b, w = math.sin(2 * t), math.sin(t)
+        p = blank()
+        _prone(p, -73 + 1.2 * b, 1.5 * w, 1.2 * w, 0, 0.03 * b)
+        look = 16 * (window(i, 34, 78, 9)) - 12 * window(i, 92, 112, 7)
+        p["Neck"] = [66 - 1.5 * b, look, 0]
+        for side, sd, _ in SIDES:
+            plant(p, side + "Shoulder", socket(p, 1.4 * sd, 0.55), [1.0 * sd, 0.51, -2.35])
+            plant(p, side + "Hip", socket(p, 0.55 * sd, -1), [0.95 * sd, 0.51, 2.85])
+        frames.append(p)
+    return {"name": "HushCrawlIdle", "loop": True, "priority": "Idle", "frames": frames}
+
+
+def crawl():
+    n = 36
+    frames = []
+    for i in range(n):
+        t = i / n
+        f = 2 * math.pi * t
+        p = blank()
+        _prone(p, -75 + 1.5 * math.cos(2 * f), 8 * math.cos(f - 0.2), 5 * math.sin(f), 0.06 * math.sin(f), 0.05 + 0.03 * math.cos(2 * f))
+        p["Neck"] = [67 + 2 * math.cos(2 * f - 0.8), -6 * math.cos(f - 0.6), 0]
+        for side, sd, ph in SIDES:
+            u, lift = stride(t + ph)
+            plant(p, side + "Shoulder", socket(p, 1.4 * sd, 0.55), [(1.2 + 0.25 * lift) * sd, 0.5 + 0.35 * lift, -1.75 - 1.05 * u])
+            u, lift = stride(t + ph + 0.5)                   # opposite leg pushes with the arm
+            plant(p, side + "Hip", socket(p, 0.6 * sd, -1), [(0.9 + 1.0 * u) * sd, 0.53 + 0.15 * lift, 3.1 - 1.25 * u])
+        frames.append(p)
+    return {"name": "HushCrawl", "loop": True, "priority": "Movement", "frames": frames}
+
+
+# ---------------------------------------------------------------- CLIMB (ladder plane 1.35 studs ahead)
+def climb():
+    n = 28
+    frames = []
+    for i in range(n):
+        t = i / n
+        f = 2 * math.pi * t
+        p = blank()
+        p["Root"] = [-5 + 1.5 * math.cos(2 * f), 5 * math.sin(f - 0.3), 4 * math.sin(f - 0.3)]
+        p["RootPos"] = [0.08 * math.sin(f - 0.3), 0.07 * math.sin(2 * f), 0]
+        p["Neck"] = [16 + 2 * math.cos(2 * f - 0.6), -4 * math.sin(f - 0.6), -2 * math.sin(f - 0.6)]
+        for side, sd, ph in SIDES:
+            u, lift = stride(t + ph)
+            plant(p, side + "Shoulder", socket(p, 1.4 * sd, 0.6), [(1.05 + 0.12 * lift) * sd, 3.85 + 1.45 * u, -1.35 + 0.35 * lift])
+            u, lift = stride(t + ph + 0.5)
+            plant(p, side + "Hip", socket(p, 0.5 * sd, -0.95, -0.15), [0.55 * sd, 0.2 + 1.0 * u, -1.0 + 0.3 * lift])
+        frames.append(p)
+    return {"name": "HushClimb", "loop": True, "priority": "Movement", "frames": frames}
+
+
+# ---------------------------------------------------------------- SWIM
+def swim_idle():
+    n = 90
+    frames = []
+    for i in range(n):
+        f = 2 * math.pi * i / n
+        k = 2 * f
+        p = blank()
+        p["Root"] = [-9 + 2 * math.sin(k), 3 * math.sin(f), 2.5 * math.sin(f)]
+        p["RootPos"] = [0.06 * math.sin(f), 0.12 * math.sin(k), 0]
+        p["Neck"] = [8 - 2 * math.sin(k - 0.4), -3 * math.sin(f - 0.3), -2 * math.sin(f - 0.3)]
+        for side, sd, ph in SIDES:
+            sweep = math.sin(k)                              # both arms press down and out, then draw in
+            p[side + "Shoulder"] = [32 + 12 * math.cos(k), -18 * sd * math.cos(k), sd * (62 - 16 * sweep)]
+            p[side + "ShoulderPos"] = [0.12 * sd, -0.12 + 0.05 * math.sin(k - 0.8), -0.08]
+            g = math.sin(k + 2 * math.pi * ph)               # slow bicycle kick
+            p[side + "Hip"] = [12 + 26 * g, 0, 4 * sd]
+            p[side + "HipPos"] = [0, 0.14 * math.cos(k + 2 * math.pi * ph), -0.15]
+        frames.append(p)
+    return {"name": "HushSwimIdle", "loop": True, "priority": "Idle", "frames": frames}
+
+
+def swim():
+    """front crawl: arms wheel overhead -> down -> hip -> over the back, three kicks per arm"""
+    n = 42
+    frames = []
+    for i in range(n):
+        t = i / n
+        f = 2 * math.pi * t
+        p = blank()
+        p["Root"] = [-76 + 2 * math.cos(2 * f), 4 * math.sin(f), 0]
+        # roll about the spine: after RotY*RotX, RotZ would spin the front face, so use the long (Y) axis
+        p["Root"] = _euler(_mm(_rot(*p["Root"]), _rot(0, 17 * math.cos(f), 0)))
+        p["RootPos"] = [0, 0.05 * math.sin(2 * f), 0]
+        p["Neck"] = [52 + 3 * math.cos(2 * f), -13 * math.cos(f), 0]
+        for side, sd, ph in SIDES:
+            u = t + ph
+            u += 0.07 * math.sin(2 * math.pi * u)            # quick through the recovery, long at the reach
+            a = 180 - 360 * u
+            p[side + "Shoulder"] = [a, 0, sd * (9 + 9 * max(0.0, -math.sin(math.radians(a))))]
+            out = [0, -0.35 * max(0.0, -math.cos(math.radians(a))), 0]   # reaches past the shoulder at full stretch
+            p[side + "ShoulderPos"] = _mv(_rot(*p[side + "Shoulder"]), out)
+            p[side + "ShoulderPos"][0] += 0.08 * sd
+            p[side + "Hip"] = [-4 + 19 * math.sin(3 * f + 2 * math.pi * ph), 0, 3 * sd]
+            p[side + "HipPos"] = [0, -0.08, 0]
+        frames.append(p)
+    return {"name": "HushSwim", "loop": True, "priority": "Movement", "frames": frames}
+
+
+MOVEMENT = [run, crawl_idle, crawl, climb, swim_idle, swim]
+
 VARIANTS = [look_around, stretch, hips_tap, yawn, scratch_head, sky_glance, hug_self, laugh]
 
 ALL = [walk, idle, wait, talk, shade, wring, crossed, fidget, swing] + VARIANTS
+ALL += MOVEMENT
+EXTRA = []   # put experiments here: built only when named on the command line
 
 
 if __name__ == "__main__":

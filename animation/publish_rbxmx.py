@@ -3,7 +3,7 @@
 import json, sys, os
 HERE=os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.join(HERE,"out"),exist_ok=True)
-KC = {"HushWalk":15,"HushIdle":31,"HushTalk":25,"HushShadeEyes":31,"HushWait":51,"HushWring":41,"HushArmsCrossed":22,"HushFidget":31,"HushSwingSit":21}
+KC = {"HushWalk":15,"HushIdle":31,"HushTalk":25,"HushShadeEyes":31,"HushWait":51,"HushWring":41,"HushArmsCrossed":22,"HushFidget":31,"HushSwingSit":21,"HushRun":21,"HushCrawlIdle":41,"HushCrawl":19,"HushClimb":15,"HushSwimIdle":31,"HushSwim":22}
 PRI = {"Idle":0,"Movement":1,"Action":2}
 def mm(a,b): return [[sum(a[i][k]*b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
 def cf(px,py,pz,R): return [[R[0][0],R[0][1],R[0][2],px],[R[1][0],R[1][1],R[1][2],py],[R[2][0],R[2][1],R[2][2],pz],[0,0,0,1]]
@@ -35,7 +35,7 @@ def keyframe(t,fr):
     ident=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]
     kids=""
     for j in ORDER[1:]:
-        kids+=pose(PART[j],transform(j,fr[j],(0,0,0)),1)
+        kids+=pose(PART[j],transform(j,fr[j],fr.get(j+"Pos",(0,0,0))),1)
     torso=pose("Torso",transform("Root",fr["Root"],fr["RootPos"]),1,kids)
     hrp=pose("HumanoidRootPart",ident,0,torso)
     return '<Item class="Keyframe"><Properties><string name="Name">Keyframe</string><float name="Time">%.9g</float></Properties>%s</Item>'%(t,hrp)
