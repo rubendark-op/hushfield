@@ -1,6 +1,6 @@
 # Hushfield: Dialogue Scripts
 
-Draft 3. Only Mabel knows; everyone else is about to have a future. Who these people are is in [STORY_BIBLE.md](STORY_BIBLE.md).
+Draft 3. Only Mabel knows; everyone else is about to have a future. Who these people are is in [WORLD_BIBLE.md](WORLD_BIBLE.md).
 
 *Last updated: December 13, 2026 · not in the game yet (gameplay is paused for the story pass)*
 
@@ -270,7 +270,7 @@ She never mentions buttons, servers or the game by name. She talks about *you*: 
 | **3. You, not them** | `juneAware ≥ 1` | "Your character forgets every time. You don't, do you? That's cheating. Kind of." |
 | **3. You, not them** | `juneAware ≥ 1`, Loop 3 | "I don't think you come back for Theo anymore. I think you can't stop." |
 | **3. You, not them** | After any ending | Short and specific: Stay Awhile → "You drank it. I watched you stop seeing me." · Long Shift → "Tall looks bad on you." · Quiet Hours → "That was nice. That was the worst part." |
-| **4. Static** | The secret ending | She speaks straight to the player. *(See STORY_FLOW, the Static scene.)* |
+| **4. Static** | The secret ending | She speaks straight to the player. *(See STORY_STRUCTURE, the Static scene.)* |
 
 **In co-op,** June only ever says the name of the player she's talking to, and her ladder follows that player's own loops.
 

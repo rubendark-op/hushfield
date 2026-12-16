@@ -4,7 +4,7 @@ The journal is the player's sense of direction. The Dimmers are how the town tak
 
 *Last updated: December 13, 2026 · Draft 1*
 
-See also [STORY_FLOW.md](STORY_FLOW.md) for the clue threads, and [DIALOGUE.md](DIALOGUE.md) for the lines.
+See also [STORY_STRUCTURE.md](STORY_STRUCTURE.md) for the clue threads, and [DIALOGUE.md](DIALOGUE.md) for the lines.
 
 ---
 
@@ -79,7 +79,7 @@ Recovered entries come back **rewritten in a shakier hand**, with the blackout s
 
 ## 3. The journal entries
 
-Each clue in [STORY_FLOW.md](STORY_FLOW.md) writes one entry. Below each entry is the half-word that survives if a Dimmer takes it.
+Each clue in [STORY_STRUCTURE.md](STORY_STRUCTURE.md) writes one entry. Below each entry is the half-word that survives if a Dimmer takes it.
 
 ### Always there
 | Flag | Entry | Survives a blackout |

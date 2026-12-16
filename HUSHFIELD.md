@@ -1,10 +1,10 @@
 # Hushfield
 
-An original psychological-thriller story game for Roblox. The sun is setting over a small rural town, and it never finishes setting. The full story, town and characters are in [STORY_BIBLE.md](STORY_BIBLE.md). The dialogue scripts are in [DIALOGUE.md](DIALOGUE.md). How it all plays out is in [STORY_FLOW.md](STORY_FLOW.md). The journal and the Dimmers are in [JOURNAL.md](JOURNAL.md).
+An original psychological-thriller story game for Roblox. The sun is setting over a small rural town, and it never finishes setting. The full story, town and characters are in [WORLD_BIBLE.md](Documentation/Narrative/WORLD_BIBLE.md). The dialogue scripts are in [DIALOGUE.md](Documentation/Narrative/DIALOGUE.md). How it all plays out is in [STORY_STRUCTURE.md](Documentation/Narrative/STORY_STRUCTURE.md). The journal and the Dimmers are in [JOURNAL.md](Documentation/Narrative/JOURNAL.md).
 
 *Last updated: December 13, 2026*
 
-> **Gameplay is paused (December 13, 2026)** while the story is fleshed out. See [STORY_BIBLE.md](STORY_BIBLE.md) and [DIALOGUE.md](DIALOGUE.md).
+> **Gameplay is paused (December 13, 2026)** while the story is fleshed out. See [WORLD_BIBLE.md](Documentation/Narrative/WORLD_BIBLE.md) and [DIALOGUE.md](Documentation/Narrative/DIALOGUE.md).
 
 > This file is the single source of truth for the project. Update the **Status**, **Known issues** and **Changelog** sections at the end of every work session.
 
@@ -23,7 +23,7 @@ An original psychological-thriller story game for Roblox. The sun is setting ove
 - **Core loop:** explore, talk to residents, make choices that set hidden story flags, find clues, and reach one of five endings at the Memorial by the reservoir.
 
 ### Characters
-There are 17 characters (up from 6). Each one's voice card, wants and secrets are in [STORY_BIBLE.md](STORY_BIBLE.md#6-the-cast).
+There are 17 characters (up from 6). Each one's voice card, wants and secrets are in [WORLD_BIBLE.md](Documentation/Narrative/WORLD_BIBLE.md#6-the-cast).
 
 | Core cast | New townsfolk |
 |---|---|
@@ -161,6 +161,11 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 ---
 
 ## Changelog
+
+### December 16, 2026 (repo reorganized for narrative development)
+- Story docs moved into `Documentation/Narrative/`: STORY_BIBLE became WORLD_BIBLE, STORY_FLOW became STORY_STRUCTURE, and DIALOGUE and JOURNAL moved as they were. All links updated.
+- New stubs: CANON, CHARACTER_BIBLE, MYSTERY_STRUCTURE and NARRATIVE_ROADMAP.
+- New `.claude/skills/hushfield-narrative-design/` skill (SKILL.md plus `references/`, `case-studies/` and `templates/`).
 
 ### December 14, 2026 (the town rebuilt in the blocky style)
 - **Direction ("Robloxify"):** the town is built the way blocky showcase builds are. That means plain Parts placed by hand at slight off-angles, chunky silhouettes, matte Roblox materials and stepped shapes in place of smooth meshes. Blender meshes and AI textures are out.
@@ -325,7 +330,7 @@ After an ending, story flags reset for a new loop. `loopsSeen`, `juneAware` and 
 - **Server scripts:** `ServerScriptService.DialogueServer`, `NpcIdle`. **Story data:** `ServerStorage.Hushfield` (DialogueData, StoryState, Endings, NpcPoses).
 - **Client scripts:** `StarterPlayer.StarterPlayerScripts` (DialogueClient, TitleIntro, AmbientClient, LivingWorld, AreaMood, Footsteps).
 - **Map generator:** `ServerStorage.HushfieldMap`.
-- **Story:** [STORY_BIBLE.md](STORY_BIBLE.md) (to be added).
+- **Story:** [WORLD_BIBLE.md](Documentation/Narrative/WORLD_BIBLE.md) (to be added).
 
 ## Update 2026-12-14 (place v60)
 

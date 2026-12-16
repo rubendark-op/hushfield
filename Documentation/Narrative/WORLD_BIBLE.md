@@ -4,7 +4,7 @@ The single source of truth for Hushfield's story, town and people. Every new cha
 
 *Last updated: December 13, 2026 · Draft 3 (one person knows; everyone else is waiting)*
 
-Dialogue scripts are in [DIALOGUE.md](DIALOGUE.md). How the story plays out (acts, clues, ending scenes, collectibles) is in [STORY_FLOW.md](STORY_FLOW.md). The project plan is in [HUSHFIELD.md](HUSHFIELD.md).
+Dialogue scripts are in [DIALOGUE.md](DIALOGUE.md). How the story plays out (acts, clues, ending scenes, collectibles) is in [STORY_STRUCTURE.md](STORY_STRUCTURE.md). The project plan is in [HUSHFIELD.md](../../HUSHFIELD.md).
 
 ---
 

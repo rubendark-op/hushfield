@@ -4,7 +4,7 @@ How the story actually plays out: the acts, how every character feeds the plot, 
 
 *Last updated: December 13, 2026 · Draft 1*
 
-The people are in [STORY_BIBLE.md](STORY_BIBLE.md). Their lines are in [DIALOGUE.md](DIALOGUE.md).
+The people are in [WORLD_BIBLE.md](WORLD_BIBLE.md). Their lines are in [DIALOGUE.md](DIALOGUE.md).
 
 ---
 
